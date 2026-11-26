@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Algoritma Atölyesi</title>
+<style>
+:root{color-scheme:light;--ink:#0b1020;--mut:#5b6478;--line:#e6e9f2;--acc:#3b5bfd;--acc2:#7c3aed;--ok:#0f9d6b;--bad:#e5484d;--okb:#effaf5;--badb:#fff1f1;--soft:#f3f5ff;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,"SF Pro Display","Helvetica Neue",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.wrap{max-width:1040px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom))}
+header{position:relative;overflow:hidden;border-radius:26px;padding:clamp(26px,5vw,44px) clamp(22px,4.5vw,40px);background:#0b1020;color:#fff}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 90% -10%,rgba(59,91,253,.55),transparent 70%),radial-gradient(420px 240px at 0% 120%,rgba(124,58,237,.45),transparent 70%)}
+header h1,header p{position:relative}
+header h1{font-size:clamp(32px,7.5vw,54px);margin:0;letter-spacing:-.045em;line-height:1.02;font-weight:800}
+header h1 span{background:linear-gradient(90deg,#8fa5ff,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#b4bcd2;margin:14px 0 0;max-width:520px;font-size:clamp(14.5px,3.8vw,16.5px)}
+.tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:12px 0;margin:4px 0;display:flex;gap:8px;align-items:center}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:650;font-size:14.5px;color:#3c4457;transition:.15s}
+.tab b{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--soft);color:var(--acc);font-size:12px}
+.tab:hover{border-color:#c5cdf5;color:var(--acc)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.on b{background:rgba(255,255,255,.18);color:#fff}
+#tot{margin-left:auto;font-size:13px;color:var(--acc);font-weight:700;background:var(--soft);padding:8px 14px;border-radius:99px;white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 18px}
+.lg{border:1px solid var(--line);border-radius:14px;padding:9px 12px;display:flex;gap:10px;align-items:center;font-size:12.5px;background:#fff}
+.lg b{display:block;font-size:13px}.lg small{color:var(--mut)}
+.sec{display:none;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,4vw,28px);box-shadow:0 24px 48px -32px rgba(11,16,32,.35)}
+.sec.on{display:block;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.top h2{margin:0;font-size:clamp(19px,5vw,24px);letter-spacing:-.03em;font-weight:750}
+.top p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--soft);color:var(--acc)}
+.chip.s{background:#fff4e8;color:#b45309}
+.qt{font-size:clamp(15.5px,4.2vw,17.5px);font-weight:650;margin:16px 0 12px;letter-spacing:-.015em}
+.two{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:22px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.cbox{border:1px solid var(--line);border-radius:var(--r);background:#f8f9fe;padding:10px}
+.cbox svg{width:100%;height:auto;display:block;max-width:420px;margin:auto}
+.opts{display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.15s;font-weight:550}
+.opt:hover:not(:disabled),.card-opt:hover:not(:disabled){border-color:var(--acc);box-shadow:0 10px 22px -14px rgba(59,91,253,.7)}
+.lt{flex:none;width:28px;height:28px;border-radius:9px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:750;font-size:13px}
+.ok{border-color:var(--ok)!important;background:var(--okb)!important}.ok .lt{background:var(--ok);color:#fff}
+.bad{border-color:var(--bad)!important;background:var(--badb)!important}.bad .lt{background:var(--bad);color:#fff}
+.dim{opacity:.55}
+button:disabled{cursor:default}
+.exp{margin-top:14px;padding:13px 15px;border-radius:14px;font-size:14.5px}
+.exp.g{background:var(--okb);color:#0b5c3f}.exp.r{background:var(--badb);color:#9b1c24}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card-opt{position:relative;text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:12px;transition:.15s}
+.card-opt .lt{position:absolute;left:10px;top:10px}
+.card-opt svg{width:100%;height:auto;max-height:430px}
+.why{font-size:12.5px;margin:6px 2px 2px}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nb{min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700}
+.nb.p{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;margin-left:auto}
+.nb:disabled{opacity:.4}
+footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
+@media(max-width:600px){
+.wrap{padding-left:12px;padding-right:12px}
+header{border-radius:22px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tab{padding:0 6px;font-size:13px;line-height:1.15;text-align:center;min-height:46px}
+.tab b{display:none}
+#tot{grid-column:1/-1;margin:0;text-align:center}
+.legend{grid-template-columns:1fr 1fr;gap:8px}
+.lg{padding:8px 10px}
+.sec{border-radius:20px}
+.grid4{grid-template-columns:1fr 1fr;gap:8px}
+.card-opt{padding:8px}
+.card-opt .lt{left:6px;top:6px;width:24px;height:24px}
+.nav{gap:8px}.nb{flex:1;padding:0 10px}.nb.p{margin-left:0}
+}
+@media(max-width:380px){.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Algoritma <span>Atölyesi</span></h1><p>Akış şemalarını oku, hatayı yakala, doğru şekli seç. Sorular her seferinde yeniden üretilir; istediğin kadar çalışabilirsin.</p></header>
+<nav class="tabs" id="tabs"><button class="tab on" data-tab="q1"><b>1</b>Hatayı bul</button><button class="tab" data-tab="q2"><b>2</b>Şekli tahmin et</button><button class="tab" data-tab="q3"><b>3</b>Döngü şeması</button><span id="tot"></span></nav>
+<div class="legend" id="legend"></div>
+<section class="sec on" id="q1" data-k="q1"></section>
+<section class="sec" id="q2" data-k="q2"></section>
+<section class="sec" id="q3" data-k="q3"></section>
+<footer>Şekiller: oval, dikdörtgen, paralelkenar, eşkenar dörtgen, altıgen. Bol tekrar, kolay sınav!</footer>
+</div>
+<script>
+const R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const K={term:['Başla / Bitir','oval','Akışın başlangıcını ve bitişini gösterir.'],proc:['İşlem','dikdörtgen','Atama ve hesaplama adımlarında kullanılır.'],io:['Giriş / Çıkış','paralelkenar','Veri okuma (Oku) ve yazma (Yaz) adımlarında kullanılır.'],dec:['Karar','eşkenar dörtgen','Evet/Hayır şeklinde dallanma yapılan koşullarda kullanılır.'],hex:['Hazırlık / Döngü','altıgen','Sayaçlı (for) döngünün hazırlık ve tekrar adımında kullanılır.']};
+const COL={term:['#eef2ff','#6366f1'],proc:['#f0f9ff','#0ea5e9'],io:['#ecfdf5','#10b981'],dec:['#fff7ed','#f97316'],hex:['#faf5ff','#a855f7']};
+const nd=(k,t)=>({k,t}),S=()=>nd('term','BAŞLA'),E=()=>nd('term','BİTİR'),io=t=>nd('io',t),pr=t=>nd('proc',t),dc=t=>nd('dec',t);
+const mk=t=>t.startsWith('Yaz')||t.startsWith('Oku')?io(t):pr(t);
+
+function shp(k,cx,y,w,h,ex=''){const x=cx-w/2,[f,s]=COL[k],a=`fill="${f}" stroke="${s}" stroke-width="1.6" ${ex}`;
+ if(k=='term'||k=='proc')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k=='term'?h/2:4}" ${a}/>`;
+ const P={io:[[x+14,y],[x+w,y],[x+w-14,y+h],[x,y+h]],dec:[[cx,y],[x+w,y+h/2],[cx,y+h],[x,y+h/2]],hex:[[x+16,y],[x+w-16,y],[x+w,y+h/2],[x+w-16,y+h],[x+16,y+h],[x,y+h/2]]}[k];
+ return `<polygon points="${P.map(p=>p.join(',')).join(' ')}" ${a}/>`}
+const icon=k=>`<svg viewBox="0 0 64 36" width="58" style="flex:none">${shp(k,32,4,54,28)}</svg>`;
+
+function nodesOf(items){const L=[];items.forEach(i=>{if(i.k)L.push(i);else if(i.br)L.push(...i.br);else L.push(i.loop.head,...i.loop.body)});L.forEach((n,i)=>n.id=i);return L}
+
+function chart(items,o={}){
+ const CX=200,GAP=30,uid='m'+Math.random().toString(36).slice(2,8);let y=10,s='',cur=null,last,lr=null;
+ const ar=d=>`<path d="${d}" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#${uid})"/>`;
+ const ln=d=>`<path d="${d}" fill="none" stroke="#475569" stroke-width="1.5"/>`;
+ const lbl=(x,yy,t)=>`<text x="${x}" y="${yy}" font-size="11" fill="#64748b" font-weight="700">${t}</text>`;
+ const kind=n=>(o.over&&o.over[n.id])||n.k;
+ const dim=n=>{const k=kind(n);return{h:k=='dec'?64:44,w:k=='dec'?180:164}};
+ const draw=(n,cx,yy)=>{const d=dim(n),k=kind(n);
+  if(o.hide===n.id)s+=`<rect x="${cx-d.w/2}" y="${yy}" width="${d.w}" height="${d.h}" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  else s+=shp(k,cx,yy,d.w,d.h);
+  s+=`<text x="${cx}" y="${yy+d.h/2+4}" text-anchor="middle" font-size="12.5" font-weight="500" fill="#0f172a">${esc(n.t)}</text>`;
+  const b=(t,c)=>`<circle cx="${cx-d.w/2-2}" cy="${yy+2}" r="10" fill="${c}"/><text x="${cx-d.w/2-2}" y="${yy+6}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${t}</text>`;
+  if(o.hide===n.id)s+=b('?','#4f46e5');else if(o.nums)s+=b(n.id+1,'#0f172a')};
+ const put=n=>{const d=dim(n);
+  if(cur){if(cur.m){const my=y-GAP/2;cur.m.forEach(p=>s+=ln(`M${p[0]},${p[1]} V${my} H${CX}`));s+=ar(`M${CX},${my} V${y}`)}
+   else if(cur.lx!=null)s+=ar(`M${cur.lx},${cur.ly} H26 V${y+d.h/2} H${CX-d.w/2}`);
+   else s+=ar(`M${CX},${cur.y} V${y}`)}
+  draw(n,CX,y);const r={bot:y+d.h,mid:y+d.h/2,w:d.w,prev:lr};lr=r;y+=d.h+GAP;cur={y:r.bot};return r};
+ for(const it of items){
+  if(it.k)last=put(it);
+  else if(it.br){const xs=[95,305],ins=[];
+   it.br.forEach((n,i)=>{const d=dim(n);s+=ar(`M${CX+(i?1:-1)*last.w/2},${last.mid} H${xs[i]} V${y}`);s+=lbl(i?CX+last.w/2+4:CX-last.w/2-26,last.mid-5,(i^!!o.swapbr)?'Hayır':'Evet');draw(n,xs[i],y);ins.push([xs[i],y+d.h])});
+   y+=dim(it.br[0]).h+GAP;cur={m:ins}}
+  else{const L=it.loop,hd=put(L.head),isD=L.head.k=='dec';let lb;
+   if(isD)s+=lbl(CX+6,hd.bot+15,o.swap?'Hayır':'Evet');
+   L.body.forEach(b=>lb=put(b));
+   if(!o.noback){const tg=o.badback&&hd.prev?hd.prev:hd;s+=ar(`M${CX+lb.w/2},${lb.mid} H380 V${tg.mid} H${CX+tg.w/2}`)}
+   if(isD)s+=lbl(CX-hd.w/2-46,hd.mid-6,o.swap?'Evet':'Hayır');
+   cur={lx:CX-hd.w/2,ly:hd.mid}}}
+ return `<svg viewBox="-10 0 420 ${y-GAP+10}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><defs><marker id="${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>${s}</svg>`}
+
+/* ---- şablon programlar (Soru 1 ve 2) ---- */
+const NP=[['a','b'],['x','y'],['sayi1','sayi2'],['p','q']],NM=['n','sayi','x','k'];
+const T=[
+()=>{const[a,b]=pick(NP),op=pick(['+','-','*']),r=pick(['t','sonuc','s']);return[S(),io(`Oku: ${a}, ${b}`),pr(`${r} = ${a} ${op} ${b}`),io(`Yaz: ${r}`),E()]},
+()=>{const[a,b]=pick(NP);return[S(),io(`Oku: ${a}, ${b}`),dc(`${a} > ${b}?`),{br:[io(`Yaz: ${a} büyük`),io(`Yaz: ${b} büyük`)]},E()]},
+()=>{const n=pick(NM);return[S(),io(`Oku: ${n}`),dc(`${n} % 2 == 0?`),{br:[io('Yaz: Çift'),io('Yaz: Tek')]},E()]},
+()=>{const n=pick(['N','limit']);return[S(),io(`Oku: ${n}`),pr('t = 0'),pr('i = 1'),{loop:{head:dc(`i <= ${n}?`),body:[pr('t = t + i'),pr('i = i + 1')]}},io('Yaz: t'),E()]},
+()=>{const n=pick(['n','N']),e=pick(['i * i','i * 2','i * 3']);return[S(),io(`Oku: ${n}`),pr('s = 0'),{loop:{head:nd('hex',`i = 1 ... ${n}`),body:[pr(`s = s + ${e}`)]}},io('Yaz: s'),E()]},
+()=>[S(),io('Oku: not'),dc('not >= 50?'),{br:[io('Yaz: Geçti'),io('Yaz: Kaldı')]},E()],
+()=>{const v=pick([['a','b','c'],['x','y','z']]);return[S(),io(`Oku: ${v}`.replace(/,/g,', ')),pr(`ort = (${v.join(' + ')}) / 3`),io('Yaz: ort'),E()]},
+()=>[S(),io('Oku: r'),pr(pick(['alan = 3.14 * r * r','cevre = 2 * 3.14 * r'])),io('Yaz: sonuc'.replace('sonuc','alan')),E()],
+()=>[S(),io('Oku: c'),pr('f = c * 9 / 5 + 32'),io('Yaz: f'),E()],
+()=>[S(),io('Oku: x'),dc('x < 0?'),{br:[io('Yaz: Negatif'),io('Yaz: Negatif değil')]},E()],
+()=>[S(),io('Oku: fiyat'),dc('fiyat > 100?'),{br:[pr('net = fiyat * 0.9'),pr('net = fiyat')]},io('Yaz: net'),E()],
+()=>{const n=pick(['n','N']);return[S(),io(`Oku: ${n}`),pr('f = 1'),{loop:{head:nd('hex',`i = 1 ... ${n}`),body:[pr('f = f * i')]}},io('Yaz: f'),E()]},
+()=>{const n=pick(['n','N']);return[S(),io(`Oku: ${n}`),{loop:{head:nd('hex',`i = 1 ... ${n}`),body:[io('Yaz: i')]}},E()]}
+];
+
+const acc=it=>{const lp=it.find(i=>i.loop);if(!lp)return null;const b=lp.loop.body.find(n=>/^\w+ = \w+ [+*] /.test(n.t)&&n.t.split(' ')[0]==n.t.split(' ')[2]);return b?{lp:lp.loop,v:b.t.split(' ')[0],m:b.t.split(' ')[3]}:null},hasLp=it=>it.some(i=>i.loop);
+const FA={
+noS:{d:'BAŞLA adımı eksik',a:it=>{it.shift();return 'Akışın başında BAŞLA (oval) yok. Her akış şeması BAŞLA ile başlamalıdır.'}},
+noE:{d:'BİTİR adımı eksik',a:it=>{it.pop();return 'Akışın sonunda BİTİR (oval) yok. Her akış şeması BİTİR ile bitmelidir.'}},
+noSE:{d:'BAŞLA ve BİTİR adımlarının ikisi de eksik',a:it=>{it.shift();it.pop();return 'Şemada hem BAŞLA hem BİTİR ovali yok. İkisi de eklenmeli.'}},
+cnt:{d:'Sayaç her döngüde yeniden sıfırlanıyor',c:it=>{const l=it.find(i=>i.loop);return l&&l.loop.body.some(n=>n.t=='i = i + 1')},a:it=>{it.find(i=>i.loop).loop.body.unshift(pr('i = 1'));return 'Döngünün içine “i = 1” konmuş: sayaç her turda başa dönüyor, hiç ilerlemiyor ve döngü bitmiyor. Başlangıç atamaları döngünün dışında olmalı.'}},
+rst:{d:'Toplam/çarpım değişkeni her döngüde baştan başlıyor',c:acc,a:it=>{const g=acc(it),z=g.m=='+'?0:1;g.lp.body.unshift(pr(`${g.v} = ${z}`));return `Döngünün içine “${g.v} = ${z}” konmuş: ${g.v} her turda baştan başlıyor, önceki sonuçlar kayboluyor. Bu atama döngüden önce, bir kez yapılmalı.`}},
+zero:{d:'Çarpım değişkenine başlangıçta 0 verilmiş',c:it=>{const g=acc(it);return g&&g.m=='*'},a:it=>{const g=acc(it);it.find(i=>i.k&&i.t==g.v+' = 1').t=g.v+' = 0';return `“${g.v} = 0” yazılmış. Çarpımda 0 her şeyi yutar, sonuç hep 0 çıkar. Başlangıç değeri 1 olmalı.`}},
+nob:{d:'Döngü sonundan geri dönüş oku eksik',c:hasLp,a:(it,f)=>{f.noback=1;return 'Döngü gövdesinin sonundan başa dönen ok çizilmemiş. Ok olmazsa döngü tekrar edemez.'}},
+bad:{d:'Döngü oku yanlış adıma gidiyor',c:hasLp,a:(it,f)=>{f.badback=1;return 'Döngü sonundaki ok koşul/döngü adımına değil, bir önceki adıma gidiyor. Ok, koşulun kontrol edildiği adıma dönmeli.'}},
+yn:{d:'Evet/Hayır yönleri ters çizilmiş',c:it=>it.some(i=>i.br||(i.loop&&i.loop.head.k=='dec')),a:(it,f)=>{f.swap=it.some(i=>i.loop&&i.loop.head.k=='dec');f.swapbr=it.some(i=>i.br);return 'Karar adımında Evet ve Hayır yazıları ters yere konmuş; koşul doğruyken yanlış kola gidiliyor.'}}
+};
+function genQ1(){const items=pick(T)(),ok=Object.keys(FA).filter(k=>!FA[k].c||FA[k].c(items)),t=pick(['shape','shape',...ok]),fl={},sd=n=>`Adım ${n.id+1} (“${n.t}”) yanlış şekille çizilmiş`;
+ let ex,d,over={},e;
+ if(t!='shape')ex=FA[t].a(items,fl);
+ const L=nodesOf(items);
+ if(t=='shape'){e=pick(L);const w=pick(Object.keys(K).filter(k=>k!=e.k));over={[e.id]:w};d=sd(e);ex=`Adım ${e.id+1} (“${esc(e.t)}”) için ${K[e.k][1]} kullanılmalıydı; şemada ${K[w][1]} çizilmiş. ${K[e.k][2]}`}else d=FA[t].d;
+ const oth=ok.filter(k=>k!=t&&!(t=='noSE'&&(k=='noS'||k=='noE'))).map(k=>FA[k].d),sh=shuf(L.filter(n=>n!==e)).slice(0,3).map(sd);
+ const all=shuf([d,...shuf([...shuf(oth).slice(0,2),...sh]).slice(0,3)]);
+ return{items,over,fl,opts:all,ans:all.indexOf(d),sel:null,txt:'Bu akış şemasında küçük bir hata var. Hatayı bul.',exp:ex}}
+function genQ2(){const items=pick(T)(),L=nodesOf(items),dh=L.filter(n=>n.k=='dec'||n.k=='hex'),h=dh.length&&R(10)<6?pick(dh):pick(L),ks=shuf([h.k,...shuf(Object.keys(K).filter(k=>k!=h.k)).slice(0,3)]);
+ return{items,hide:h.id,opts:ks,ans:ks.indexOf(h.k),sel:null,txt:'“?” işaretli adımın şekli gizlendi. Bu adım hangi şekille çizilir?',
+ exp:`“${esc(h.t)}” adımı ${K[h.k][1]} ile çizilir (${K[h.k][0]}). ${K[h.k][2]}`}}
+
+/* ---- Soru 3: döngü görevleri ---- */
+const TASKS=[
+()=>{const n=5+R(16);return{txt:`1’den ${n}’e kadar olan sayıların toplamını hesaplayıp yazdır.`,pre:['t = 0','i = 1'],cond:`i <= ${n}`,body:['t = t + i'],inc:'i = i + 1',after:['Yaz: t'],bi:[0,'t = 1'],bc:`i < ${n}`}},
+()=>{const n=4+R(12);return{txt:`${n}’den 1’e kadar olan sayıları ters sırayla yazdır.`,pre:[`i = ${n}`],cond:'i >= 1',body:['Yaz: i'],inc:'i = i - 1',after:[],bi:[0,'i = 0'],bc:'i > 1'}},
+()=>{const n=3+R(8);return{txt:`${n} sayısının faktöriyelini hesaplayıp yazdır.`,pre:['f = 1','i = 1'],cond:`i <= ${n}`,body:['f = f * i'],inc:'i = i + 1',after:['Yaz: f'],bi:[0,'f = 0'],bc:`i < ${n}`}},
+()=>{const n=6+2*R(10);return{txt:`1’den ${n}’e kadar olan çift sayıları yazdır.`,pre:['i = 2'],cond:`i <= ${n}`,body:['Yaz: i'],inc:'i = i + 2',after:[],bi:[0,'i = 1'],bc:`i < ${n}`}},
+()=>{const n=7+2*R(8);return{txt:`1’den ${n}’e kadar olan tek sayıların toplamını bulup yazdır.`,pre:['t = 0','i = 1'],cond:`i <= ${n}`,body:['t = t + i'],inc:'i = i + 2',after:['Yaz: t'],bi:[0,'t = 1'],bc:`i < ${n}`}},
+()=>{const n=3+R(8),k=pick([3,4,5,7]);return{txt:`${k} sayısının 1’den ${n}’e kadar olan katlarını (${k}×1, ${k}×2, …) yazdır.`,pre:['i = 1'],cond:`i <= ${n}`,body:[`Yaz: ${k} * i`],inc:'i = i + 1',after:[],bi:[0,'i = 0'],bc:`i < ${n}`}}
+];
+const MUT=[['noinc','Sayaç (i) hiç güncellenmiyor; koşul hep doğru kalır, sonsuz döngü olur.'],['swap','Evet/Hayır yönleri ters: koşul doğruyken döngüden çıkılıyor, gövde hiç çalışmıyor.'],['init','Başlangıç değeri yanlış atanmış; sonuç baştan hatalı olur.'],['cond','Koşul yanlış (eşitlik unutulmuş); son tekrar yapılmıyor.'],['incfirst','Sayaç güncellemesi gövdeden önce yapılmış; değerler kayıyor.']];
+function loopItems(sp,m={}){const pre=[...sp.pre];if(m.init)pre[sp.bi[0]]=sp.bi[1];
+ let b=[...sp.body.map(mk)];if(!m.noinc){b.push(pr(sp.inc));if(m.incfirst)b.unshift(b.pop())}
+ return[S(),...pre.map(mk),{loop:{head:dc((m.cond?sp.bc:sp.cond)+'?'),body:b}},...sp.after.map(mk),E()]}
+function genQ3(){const sp=pick(TASKS)(),ms=shuf(MUT).slice(0,3);
+ const opts=shuf([{m:{},why:'Doğru: başlangıç, koşul, gövde ve sayaç güncellemesi doğru sırada.',ok:1},...ms.map(([k,w])=>({m:{[k]:1},why:'Hatalı: '+w}))]);
+ opts.forEach(o=>o.svg=chart(loopItems(sp,o.m),{swap:o.m.swap}));
+ return{txt:`Görev: ${sp.txt} Hangi akış şeması bu görevi doğru yapar?`,opts,ans:opts.findIndex(o=>o.ok),sel:null}}
+
+/* ---- arayüz ---- */
+const M={q1:{t:'Şemada hatayı bul',d:'Şemada küçük bir hata gizli: yanlış şekil, eksik BAŞLA/BİTİR, yanlış ok, hatalı sayaç…',gen:genQ1},q2:{t:'Şekli tahmin et',d:'Şeması verilir, şekli gizlenir; doğru şekli seç.',gen:genQ2},q3:{t:'Doğru döngü şemasını seç',d:'Basit bir görev verilir; dört şemadan hangisi doğru?',gen:genQ3}};
+Object.values(M).forEach(m=>Object.assign(m,{h:[],i:-1,ok:0,n:0,st:0}));
+const cl=(q,i)=>q.sel==null?'':i==q.ans?'ok':i==q.sel?'bad':'dim';
+function view(k){const m=M[k],q=m.h[m.i],a=q.sel!=null;let b;
+ if(k=='q3')b=`<div class="grid4">${q.opts.map((o,i)=>`<button class="card-opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}><span class="lt">${'ABCD'[i]}</span>${o.svg}${a?`<p class="why">${o.why}</p>`:''}</button>`).join('')}</div>`;
+ else{const c=k=='q1'?chart(q.items,{over:q.over,nums:true,...q.fl}):chart(q.items,{hide:q.hide});
+  const op=q.opts.map((o,i)=>`<button class="opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}>${k=='q1'?`<span class="lt">${'ABCD'[i]}</span>${esc(o)}`:`${icon(o)}<span><b>${K[o][1][0].toUpperCase()+K[o][1].slice(1)}</b></span>`}</button>`).join('');
+  b=`<div class="two"><div class="cbox">${c}</div><div class="opts">${op}${a?exp(q):''}</div></div>`}
+ if(k=='q3'&&a)b+=`<div class="exp ${q.sel==q.ans?'g':'r'}"><b>${q.sel==q.ans?'Doğru!':'Yanlış.'}</b> ${q.sel==q.ans?'Doğru şemayı buldun.':'Doğru cevap '+'ABCD'[q.ans]+' şıkkı.'} Yanlış şemaların nedenleri kartların altında.</div>`;
+ const sec=document.getElementById(k);
+ sec.innerHTML=`<div class="top"><div><h2>${m.t}</h2><p>${m.d}</p></div><div class="chips"><span class="chip">Soru ${m.i+1}</span><span class="chip">Doğru ${m.ok}/${m.n}</span><span class="chip s">Seri ${m.st}</span></div></div><p class="qt">${q.txt}</p>${b}<div class="nav"><button class="nb" data-a="p" ${m.i<1?'disabled':''}>← Önceki</button><button class="nb p" data-a="n">Sonraki →</button></div>`;
+ const T0=Object.values(M);document.getElementById('tot').textContent=`Toplam: ${T0.reduce((s,x)=>s+x.ok,0)} / ${T0.reduce((s,x)=>s+x.n,0)} doğru`}
+const exp=q=>`<div class="exp ${q.sel==q.ans?'g':'r'}"><b>${q.sel==q.ans?'Doğru!':'Yanlış.'}</b> ${q.exp}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i],[data-a]');if(!b)return;const k=b.closest('[data-k]').dataset.k,m=M[k];
+ if(b.dataset.a=='p'){if(m.i>0)m.i--}
+ else if(b.dataset.a=='n'){if(m.i<m.h.length-1)m.i++;else{m.h.push(m.gen());m.i++}}
+ else{const q=m.h[m.i];if(q.sel!=null)return;q.sel=+b.dataset.i;m.n++;if(q.sel==q.ans){m.ok++;m.st++}else m.st=0}
+ view(k)});
+document.getElementById('legend').innerHTML=Object.keys(K).map(k=>`<div class="lg">${icon(k)}<div><b>${K[k][0]}</b><small>${K[k][1]}</small></div></div>`).join('');
+['q1','q2','q3'].forEach(k=>{M[k].h.push(M[k].gen());M[k].i=0;view(k)});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab))});
+</script>
+</body>
+</html>
