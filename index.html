@@ -17,7 +17,7 @@ header h1{font-size:clamp(32px,7.5vw,54px);margin:0;letter-spacing:-.045em;line-
 header h1 span{background:linear-gradient(90deg,#8fa5ff,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{color:#b4bcd2;margin:14px 0 0;max-width:520px;font-size:clamp(14.5px,3.8vw,16.5px)}
 .tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:12px 0;margin:4px 0;display:flex;gap:8px;align-items:center}
-.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:650;font-size:14.5px;color:#3c4457;transition:.15s}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:450;font-size:14.5px;color:#3c4457;transition:.15s}
 .tab b{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--soft);color:var(--acc);font-size:12px}
 .tab:hover{border-color:#c5cdf5;color:var(--acc)}
 .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -51,25 +51,33 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:default}
 .exp{margin-top:14px;padding:13px 15px;border-radius:14px;font-size:14.5px}
 .exp.g{background:var(--okb);color:#0b5c3f}.exp.r{background:var(--badb);color:#9b1c24}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.card-opt{position:relative;text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:12px;transition:.15s}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.card-opt{position:relative;text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:8px;transition:.15s;display:block;width:100%}
 .card-opt .lt{position:absolute;left:10px;top:10px}
-.card-opt svg{width:100%;height:auto;max-height:430px}
+.card-opt svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
 .why{font-size:12.5px;margin:6px 2px 2px}
 .nav{display:flex;gap:10px;margin-top:18px}
 .nb{min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700}
-.nb.p{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;margin-left:auto}
+.nb.p{background:radial-gradient(120px 60px at 90% -20%,rgba(59,91,253,.55),transparent 70%),radial-gradient(100px 60px at 0% 120%,rgba(124,58,237,.45),transparent 70%),#0b1020;border-color:#0b1020;color:#fff;margin-left:auto}
 .nb:disabled{opacity:.4}
+.nb.chk{border-color:transparent;color:#fff;font-weight:500;background:radial-gradient(220px 90px at 90% -10%,rgba(59,91,253,.55),transparent 70%),radial-gradient(200px 90px at 0% 120%,rgba(124,58,237,.45),transparent 70%),#0b1020}
+.cell:focus{outline:none;border-color:var(--acc)}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+th,td{border:1px solid var(--line);padding:6px 4px;white-space:nowrap}
+th{background:var(--soft);font-size:12.5px}
+.cell{width:100%;min-width:48px;max-width:90px;height:38px;text-align:center;border:2px dashed #9aa6d6;border-radius:8px;font:700 16px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#fff}
+.fix{display:block;font-size:11px;color:var(--bad);font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 @media(max-width:600px){
 .wrap{padding-left:12px;padding-right:12px}
 header{border-radius:22px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tab{padding:0 6px;font-size:13px;line-height:1.15;text-align:center;min-height:46px}
 .tab b{display:none}
 #tot{grid-column:1/-1;margin:0;text-align:center}
-.legend{grid-template-columns:1fr 1fr;gap:8px}
-.lg{padding:8px 10px}
+.legend{display:none}
 .sec{border-radius:20px}
 .grid4{grid-template-columns:1fr 1fr;gap:8px}
 .card-opt{padding:8px}
@@ -81,12 +89,13 @@ header{border-radius:22px}
 </head>
 <body>
 <div class="wrap">
-<header><h1>Algoritma <span>Atölyesi</span></h1><p>Akış şemalarını oku, hatayı yakala, doğru şekli seç. Sorular her seferinde yeniden üretilir; istediğin kadar çalışabilirsin.</p></header>
-<nav class="tabs" id="tabs"><button class="tab on" data-tab="q1"><b>1</b>Hatayı bul</button><button class="tab" data-tab="q2"><b>2</b>Şekli tahmin et</button><button class="tab" data-tab="q3"><b>3</b>Döngü şeması</button><span id="tot"></span></nav>
+<header><h1>Algoritma <span>Atölyesi</span></h1><p>Akış şemalarını oku, hatayı yakala, boşlukları doldur, trace table çıkar. Sorular her seferinde yeniden üretilir; istediğin kadar çalışabilirsin.</p></header>
+<nav class="tabs" id="tabs"><button class="tab on" data-tab="q1"><b>1</b>Hatayı bul</button><button class="tab" data-tab="q2"><b>2</b>Boşluk doldur</button><button class="tab" data-tab="q3"><b>3</b>Döngü şeması</button><button class="tab" data-tab="q4"><b>4</b>Trace table</button><span id="tot"></span></nav>
 <div class="legend" id="legend"></div>
 <section class="sec on" id="q1" data-k="q1"></section>
 <section class="sec" id="q2" data-k="q2"></section>
 <section class="sec" id="q3" data-k="q3"></section>
+<section class="sec" id="q4" data-k="q4"></section>
 <footer>Şekiller: oval, dikdörtgen, paralelkenar, eşkenar dörtgen, altıgen. Bol tekrar, kolay sınav!</footer>
 </div>
 <script>
@@ -107,18 +116,18 @@ const icon=k=>`<svg viewBox="0 0 64 36" width="58" style="flex:none">${shp(k,32,
 function nodesOf(items){const L=[];items.forEach(i=>{if(i.k)L.push(i);else if(i.br)L.push(...i.br);else L.push(i.loop.head,...i.loop.body)});L.forEach((n,i)=>n.id=i);return L}
 
 function chart(items,o={}){
- const CX=200,GAP=30,uid='m'+Math.random().toString(36).slice(2,8);let y=10,s='',cur=null,last,lr=null;
+ const CX=200,GAP=o.tight?20:30,uid='m'+Math.random().toString(36).slice(2,8);let y=10,s='',cur=null,last,lr=null;
  const ar=d=>`<path d="${d}" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#${uid})"/>`;
  const ln=d=>`<path d="${d}" fill="none" stroke="#475569" stroke-width="1.5"/>`;
  const lbl=(x,yy,t)=>`<text x="${x}" y="${yy}" font-size="11" fill="#64748b" font-weight="700">${t}</text>`;
  const kind=n=>(o.over&&o.over[n.id])||n.k;
  const dim=n=>{const k=kind(n);return{h:k=='dec'?64:44,w:k=='dec'?180:164}};
  const draw=(n,cx,yy)=>{const d=dim(n),k=kind(n);
-  if(o.hide===n.id)s+=`<rect x="${cx-d.w/2}" y="${yy}" width="${d.w}" height="${d.h}" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  if(o.hide!=null&&o.hide===n.id)s+=`<rect x="${cx-d.w/2}" y="${yy}" width="${d.w}" height="${d.h}" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>`;
   else s+=shp(k,cx,yy,d.w,d.h);
-  s+=`<text x="${cx}" y="${yy+d.h/2+4}" text-anchor="middle" font-size="12.5" font-weight="500" fill="#0f172a">${esc(n.t)}</text>`;
+  s+=`<text x="${cx}" y="${yy+d.h/2+4}" text-anchor="middle" font-size="12.5" font-weight="500" fill="#0f172a">${(o.blank!=null&&o.blank===n.id)?'.........':esc(n.t)}</text>`;
   const b=(t,c)=>`<circle cx="${cx-d.w/2-2}" cy="${yy+2}" r="10" fill="${c}"/><text x="${cx-d.w/2-2}" y="${yy+6}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${t}</text>`;
-  if(o.hide===n.id)s+=b('?','#4f46e5');else if(o.nums)s+=b(n.id+1,'#0f172a')};
+  if((o.hide!=null&&o.hide===n.id)||(o.blank!=null&&o.blank===n.id))s+=b('?','#4f46e5');else if(o.nums)s+=b(n.id+1,'#0f172a')};
  const put=n=>{const d=dim(n);
   if(cur){if(cur.m){const my=y-GAP/2;cur.m.forEach(p=>s+=ln(`M${p[0]},${p[1]} V${my} H${CX}`));s+=ar(`M${CX},${my} V${y}`)}
    else if(cur.lx!=null)s+=ar(`M${cur.lx},${cur.ly} H26 V${y+d.h/2} H${CX-d.w/2}`);
@@ -135,49 +144,316 @@ function chart(items,o={}){
    if(!o.noback){const tg=o.badback&&hd.prev?hd.prev:hd;s+=ar(`M${CX+lb.w/2},${lb.mid} H380 V${tg.mid} H${CX+tg.w/2}`)}
    if(isD)s+=lbl(CX-hd.w/2-46,hd.mid-6,o.swap?'Evet':'Hayır');
    cur={lx:CX-hd.w/2,ly:hd.mid}}}
- return `<svg viewBox="-10 0 420 ${y-GAP+10}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><defs><marker id="${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>${s}</svg>`}
+ return `<svg viewBox="${o.tight?14:-10} 0 ${o.tight?382:420} ${y-GAP+8}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><defs><marker id="${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>${s}</svg>`}
 
-/* ---- şablon programlar (Soru 1 ve 2) ---- */
-const NP=[['a','b'],['x','y'],['sayi1','sayi2'],['p','q']],NM=['n','sayi','x','k'];
-const T=[
-()=>{const[a,b]=pick(NP),op=pick(['+','-','*']),r=pick(['t','sonuc','s']);return[S(),io(`Oku: ${a}, ${b}`),pr(`${r} = ${a} ${op} ${b}`),io(`Yaz: ${r}`),E()]},
-()=>{const[a,b]=pick(NP);return[S(),io(`Oku: ${a}, ${b}`),dc(`${a} > ${b}?`),{br:[io(`Yaz: ${a} büyük`),io(`Yaz: ${b} büyük`)]},E()]},
-()=>{const n=pick(NM);return[S(),io(`Oku: ${n}`),dc(`${n} % 2 == 0?`),{br:[io('Yaz: Çift'),io('Yaz: Tek')]},E()]},
-()=>{const n=pick(['N','limit']);return[S(),io(`Oku: ${n}`),pr('t = 0'),pr('i = 1'),{loop:{head:dc(`i <= ${n}?`),body:[pr('t = t + i'),pr('i = i + 1')]}},io('Yaz: t'),E()]},
-()=>{const n=pick(['n','N']),e=pick(['i * i','i * 2','i * 3']);return[S(),io(`Oku: ${n}`),pr('s = 0'),{loop:{head:nd('hex',`i = 1 ... ${n}`),body:[pr(`s = s + ${e}`)]}},io('Yaz: s'),E()]},
-()=>[S(),io('Oku: not'),dc('not >= 50?'),{br:[io('Yaz: Geçti'),io('Yaz: Kaldı')]},E()],
-()=>{const v=pick([['a','b','c'],['x','y','z']]);return[S(),io(`Oku: ${v}`.replace(/,/g,', ')),pr(`ort = (${v.join(' + ')}) / 3`),io('Yaz: ort'),E()]},
-()=>[S(),io('Oku: r'),pr(pick(['alan = 3.14 * r * r','cevre = 2 * 3.14 * r'])),io('Yaz: sonuc'.replace('sonuc','alan')),E()],
-()=>[S(),io('Oku: c'),pr('f = c * 9 / 5 + 32'),io('Yaz: f'),E()],
-()=>[S(),io('Oku: x'),dc('x < 0?'),{br:[io('Yaz: Negatif'),io('Yaz: Negatif değil')]},E()],
-()=>[S(),io('Oku: fiyat'),dc('fiyat > 100?'),{br:[pr('net = fiyat * 0.9'),pr('net = fiyat')]},io('Yaz: net'),E()],
-()=>{const n=pick(['n','N']);return[S(),io(`Oku: ${n}`),pr('f = 1'),{loop:{head:nd('hex',`i = 1 ... ${n}`),body:[pr('f = f * i')]}},io('Yaz: f'),E()]},
-()=>{const n=pick(['n','N']);return[S(),io(`Oku: ${n}`),{loop:{head:nd('hex',`i = 1 ... ${n}`),body:[io('Yaz: i')]}},E()]}
+/* ---- Soru 1: amacı belli programlar + algoritma hataları ---- */
+const at=(it,t)=>{const L=[];it.forEach((x,i)=>{if(x.k)L.push([it,i,x]);else if(x.br)x.br.forEach((n,j)=>L.push([x.br,j,n]));else x.loop.body.forEach((n,j)=>L.push([x.loop.body,j,n]))});const f=L.find(e=>e[2].t==t);if(!f)throw new Error('adım yok: '+t);return f};
+const set=(a,b)=>it=>{at(it,a)[2].t=b},del=t=>it=>{const[arr,i]=at(it,t);arr.splice(i,1)};
+const swp=(a,b)=>it=>{const x=at(it,a)[2],y=at(it,b)[2],k=x.k,t=x.t;x.k=y.k;x.t=y.t;y.k=k;y.t=t};
+const lp=it=>it.find(i=>i.loop).loop,into=(t,top)=>it=>{const n=at(it,t)[2];del(t)(it);lp(it).body[top?'unshift':'push'](n)},add=(n,top)=>it=>{lp(it).body[top?'unshift':'push'](n)};
+const bg=(d,a,x)=>({d,a,x});
+const cond=(h,b)=>it=>{lp(it).head.t=b};
+const P=[
+()=>({goal:'a ve b okunur, a’dan b çıkarılıp sonuç yazdırılır.',items:[S(),io('Oku: a, b'),pr('s = a - b'),io('Yaz: s'),E()],bugs:[
+ bg('Hesaplama, değerler okunmadan önce yapılıyor',swp('Oku: a, b','s = a - b'),'a ve b henüz okunmadan işlem yapılıyor. Önce Oku, sonra hesaplama gelmeli.'),
+ bg('Sonuç hesaplanmadan yazdırılıyor',swp('s = a - b','Yaz: s'),'s hesaplanmadan yazdırılıyor. Önce hesaplama, sonra Yaz gelmeli.'),
+ bg('Çıkarma işleminde sayıların sırası ters',set('s = a - b','s = b - a'),'a’dan b çıkarılacaktı: s = a - b olmalı.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: s','Yaz: a'),'Yazdırılması gereken sonuç s değişkenidir.'),
+ bg('Değişkenlerden biri okunmadan kullanılıyor',set('Oku: a, b','Oku: a'),'b hiç okunmadan işlemde kullanılıyor.')]}),
+()=>({goal:'Üç notun ortalaması hesaplanıp yazdırılır.',items:[S(),io('Oku: a, b, c'),pr('ort = (a + b + c) / 3'),io('Yaz: ort'),E()],bugs:[
+ bg('İşlem önceliği yüzünden formül yanlış (parantez yok)',set('ort = (a + b + c) / 3','ort = a + b + c / 3'),'Parantez olmadığı için yalnızca c 3’e bölünür: ort = (a + b + c) / 3 olmalı.'),
+ bg('Toplam yanlış sayıya bölünüyor',set('ort = (a + b + c) / 3','ort = (a + b + c) / 2'),'Üç not olduğu için 3’e bölünmeli.'),
+ bg('Hesaplama, değerler okunmadan önce yapılıyor',swp('Oku: a, b, c','ort = (a + b + c) / 3'),'Notlar okunmadan ortalama hesaplanıyor.'),
+ bg('Sonuç hesaplanmadan yazdırılıyor',swp('ort = (a + b + c) / 3','Yaz: ort'),'ort hesaplanmadan yazdırılıyor.'),
+ bg('Değişkenlerden biri okunmadan kullanılıyor',set('Oku: a, b, c','Oku: a, b'),'c okunmadan toplamda kullanılıyor.')]}),
+()=>({goal:'Not 50 ve üzeriyse “Geçti”, değilse “Kaldı” yazılır.',items:[S(),io('Oku: not'),dc('not >= 50?'),{br:[io('Yaz: Geçti'),io('Yaz: Kaldı')]},E()],bugs:[
+ bg('Sınır değer yanlış kola gidiyor (eşitlik unutulmuş)',set('not >= 50?','not > 50?'),'50 alan da geçmeli: koşul not >= 50 olmalı.'),
+ bg('Karşılaştırma işaretinin yönü ters',set('not >= 50?','not <= 50?'),'Koşul not >= 50 olmalı.'),
+ bg('Kollardaki çıktılar birbiriyle yer değiştirmiş',swp('Yaz: Geçti','Yaz: Kaldı'),'Evet kolunda “Geçti”, Hayır kolunda “Kaldı” olmalı.')]}),
+()=>({goal:'Okunan sayının çift mi tek mi olduğu yazılır.',items:[S(),io('Oku: n'),dc('n % 2 == 0?'),{br:[io('Yaz: Çift'),io('Yaz: Tek')]},E()],bugs:[
+ bg('Mod işlemi yerine bölme kullanılmış',set('n % 2 == 0?','n / 2 == 0?'),'Kalana bakılmalı: n % 2 == 0.'),
+ bg('Koşulda kalan yanlış değerle karşılaştırılıyor',set('n % 2 == 0?','n % 2 == 1?'),'Evet kolu “Çift” olduğu için kalan 0 mı diye sorulmalı.'),
+ bg('Kollardaki çıktılar birbiriyle yer değiştirmiş',swp('Yaz: Çift','Yaz: Tek'),'Kalan 0 ise “Çift” yazılmalı.')]}),
+()=>({goal:'Fiyat 100’den büyükse %10 indirim uygulanır, net tutar yazılır.',items:[S(),io('Oku: fiyat'),dc('fiyat > 100?'),{br:[pr('net = fiyat * 0.9'),pr('net = fiyat')]},io('Yaz: net'),E()],bugs:[
+ bg('İndirim oranı yanlış hesaplanıyor',set('net = fiyat * 0.9','net = fiyat * 0.1'),'fiyat * 0.1 indirim miktarıdır. Net tutar fiyat * 0.9 olur.'),
+ bg('Karşılaştırma işaretinin yönü ters',set('fiyat > 100?','fiyat < 100?'),'İndirim 100’den büyük fiyatlara yapılmalı.'),
+ bg('Kollardaki işlemler birbiriyle yer değiştirmiş',swp('net = fiyat * 0.9','net = fiyat'),'İndirim Evet kolunda yapılmalı.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: net','Yaz: fiyat'),'İndirimli tutar net değişkenindedir.')]}),
+()=>({goal:'1’den N’e kadar olan sayıların toplamı yazdırılır.',items:[S(),io('Oku: N'),pr('t = 0'),pr('i = 1'),{loop:{head:dc('i <= N?'),body:[pr('t = t + i'),pr('i = i + 1')]}},io('Yaz: t'),E()],bugs:[
+ bg('Koşul yüzünden son sayı işleme katılmıyor',cond(0,'i < N?'),'i = N de toplanmalı: koşul i <= N olmalı.'),
+ bg('Sayaç güncellenmiyor, döngü sonsuz',del('i = i + 1'),'i = i + 1 adımı yok; koşul hep doğru kalır.'),
+ bg('Sayaç ters yönde ilerliyor',set('i = i + 1','i = i - 1'),'i küçüldükçe i <= N hep doğru kalır. i = i + 1 olmalı.'),
+ bg('Sayaç toplamadan önce artırılıyor',swp('t = t + i','i = i + 1'),'Önce i toplanmalı, sonra artırılmalı; yoksa 1 atlanır, N+1 eklenir.'),
+ bg('Sayaç yanlış değerden başlıyor',set('i = 1','i = 2'),'1 de toplanacağı için i = 1 ile başlanmalı.'),
+ bg('Toplam değişkenine başlangıç değeri verilmemiş',del('t = 0'),'t tanımlanmadan t = t + i yapılamaz. Döngüden önce t = 0 olmalı.'),
+ bg('Biriktirme yerine her turda üzerine yazılıyor',set('t = t + i','t = i'),'t = i yalnızca son sayıyı tutar. t = t + i olmalı.'),
+ bg('Toplam değişkeni her turda sıfırlanıyor',add(pr('t = 0'),1),'t = 0 döngünün içinde de var; önceki toplam kayboluyor.'),
+ bg('Sayaç her turda başa dönüyor',add(pr('i = 1'),1),'i = 1 döngünün içinde de var; i ilerleyemez.'),
+ bg('Çıktı döngünün içinde, her turda yazdırılıyor',into('Yaz: t'),'Toplam, döngü bittikten sonra bir kez yazdırılmalı.')]}),
+()=>({goal:'N sayısının faktöriyeli yazdırılır.',items:[S(),io('Oku: N'),pr('f = 1'),{loop:{head:nd('hex','i = 1 ... N'),body:[pr('f = f * i')]}},io('Yaz: f'),E()],bugs:[
+ bg('Çarpım değişkenine yanlış başlangıç değeri verilmiş',set('f = 1','f = 0'),'0 ile çarpım hep 0 olur: f = 1 olmalı.'),
+ bg('Çarpma yerine toplama yapılıyor',set('f = f * i','f = f + i'),'Faktöriyel için f = f * i olmalı.'),
+ bg('Döngü aralığı yüzünden son sayı atlanıyor',cond(0,'i = 1 ... N-1'),'N de çarpılmalı: aralık 1 ... N olmalı.'),
+ bg('Çarpım değişkeni her turda baştan başlıyor',add(pr('f = 1'),1),'f = 1 döngünün içinde de var; önceki çarpım kayboluyor.'),
+ bg('Çıktı döngünün içinde, her turda yazdırılıyor',into('Yaz: f'),'Sonuç döngü bittikten sonra yazdırılmalı.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: f','Yaz: N'),'Faktöriyel f değişkenindedir.')]}),
+()=>({goal:'1’den N’e kadar olan sayıların karelerinin toplamı yazdırılır.',items:[S(),io('Oku: N'),pr('s = 0'),{loop:{head:nd('hex','i = 1 ... N'),body:[pr('s = s + i * i')]}},io('Yaz: s'),E()],bugs:[
+ bg('Kare yerine yanlış ifade toplanıyor',set('s = s + i * i','s = s + i * 2'),'i’nin karesi i * i’dir.'),
+ bg('Biriktirme yerine her turda üzerine yazılıyor',set('s = s + i * i','s = i * i'),'Önceki değer korunmalı: s = s + i * i.'),
+ bg('Döngü aralığı yanlış değerden başlıyor',cond(0,'i = 0 ... N-1'),'Aralık 1 ... N olmalı; bu haliyle N’in karesi eksik kalır.'),
+ bg('Toplam değişkeni her turda sıfırlanıyor',add(pr('s = 0'),1),'s = 0 döngünün içinde de var.'),
+ bg('Çıktı döngünün içinde, her turda yazdırılıyor',into('Yaz: s'),'Sonuç döngü bittikten sonra yazdırılmalı.')]})
 ];
-
-const acc=it=>{const lp=it.find(i=>i.loop);if(!lp)return null;const b=lp.loop.body.find(n=>/^\w+ = \w+ [+*] /.test(n.t)&&n.t.split(' ')[0]==n.t.split(' ')[2]);return b?{lp:lp.loop,v:b.t.split(' ')[0],m:b.t.split(' ')[3]}:null},hasLp=it=>it.some(i=>i.loop);
+P.push(
+()=>({goal:'Yarıçapı verilen dairenin alanı yazdırılır.',items:[S(),io('Oku: r'),pr('alan = 3.14 * r * r'),io('Yaz: alan'),E()],bugs:[
+ bg('Yarıçapın karesi yerine iki katı alınıyor',set('alan = 3.14 * r * r','alan = 3.14 * r * 2'),'Alan için r * r (kare) gerekir; r * 2 kullanılmış.'),
+ bg('Alan yerine çevre formülü yazılmış',set('alan = 3.14 * r * r','alan = 2 * 3.14 * r'),'Alan 3.14 * r * r ile bulunur; 2 * 3.14 * r çevre formülüdür.'),
+ bg('Hesaplama, değer okunmadan önce yapılıyor',swp('Oku: r','alan = 3.14 * r * r'),'r henüz okunmadan alan hesaplanıyor.'),
+ bg('Sonuç hesaplanmadan yazdırılıyor',swp('alan = 3.14 * r * r','Yaz: alan'),'alan hesaplanmadan yazdırılıyor.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: alan','Yaz: r'),'Yazdırılması gereken alan değişkenidir.')]}),
+()=>({goal:'Celsius cinsinden sıcaklık, Fahrenheit’a çevrilip yazdırılır.',items:[S(),io('Oku: c'),pr('f = c * 9 / 5 + 32'),io('Yaz: f'),E()],bugs:[
+ bg('Dönüşüm oranı ters yazılmış',set('f = c * 9 / 5 + 32','f = c * 5 / 9 + 32'),'Celsius’tan Fahrenheit’a çevirirken 9 / 5 ile çarpılır.'),
+ bg('Formülde 32 eklemesi unutulmuş',set('f = c * 9 / 5 + 32','f = c * 9 / 5'),'Sonuca 32 eklenmeli.'),
+ bg('Hesaplama, değer okunmadan önce yapılıyor',swp('Oku: c','f = c * 9 / 5 + 32'),'c okunmadan dönüşüm yapılıyor.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: f','Yaz: c'),'Çevrilen değer f değişkenindedir.')]}),
+()=>({goal:'Dikdörtgenin çevresi yazdırılır.',items:[S(),io('Oku: en, boy'),pr('cevre = 2 * (en + boy)'),io('Yaz: cevre'),E()],bugs:[
+ bg('İşlem önceliği yüzünden formül yanlış (parantez yok)',set('cevre = 2 * (en + boy)','cevre = 2 * en + boy'),'Parantez olmadığı için yalnızca en 2 ile çarpılır.'),
+ bg('Çevre yerine alan formülü yazılmış',set('cevre = 2 * (en + boy)','cevre = en * boy'),'en * boy alandır; çevre 2 * (en + boy) olur.'),
+ bg('Değişkenlerden biri okunmadan kullanılıyor',set('Oku: en, boy','Oku: en'),'boy hiç okunmadan formülde kullanılıyor.'),
+ bg('Sonuç hesaplanmadan yazdırılıyor',swp('cevre = 2 * (en + boy)','Yaz: cevre'),'cevre hesaplanmadan yazdırılıyor.')]}),
+()=>({goal:'Doğum yılı verilen kişinin yaşı (2026’ya göre) yazdırılır.',items:[S(),io('Oku: dogum'),pr('yas = 2026 - dogum'),io('Yaz: yas'),E()],bugs:[
+ bg('Çıkarma işleminde sayıların sırası ters',set('yas = 2026 - dogum','yas = dogum - 2026'),'Büyük yıldan küçük yıl çıkarılmalı: 2026 - dogum.'),
+ bg('Çıkarma yerine toplama yapılıyor',set('yas = 2026 - dogum','yas = 2026 + dogum'),'Yaş, yıllar arasındaki farktır; çıkarma gerekir.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: yas','Yaz: dogum'),'Yazdırılması gereken yas değişkenidir.'),
+ bg('Hesaplama, değer okunmadan önce yapılıyor',swp('Oku: dogum','yas = 2026 - dogum'),'dogum okunmadan yaş hesaplanıyor.')]}),
+()=>({goal:'Bir ürünün adedi ve birim fiyatı okunur, toplam tutar yazdırılır.',items:[S(),io('Oku: adet, fiyat'),pr('tutar = adet * fiyat'),io('Yaz: tutar'),E()],bugs:[
+ bg('Çarpma yerine toplama yapılıyor',set('tutar = adet * fiyat','tutar = adet + fiyat'),'Toplam tutar adet ile fiyatın çarpımıdır.'),
+ bg('Değişkenlerden biri okunmadan kullanılıyor',set('Oku: adet, fiyat','Oku: adet'),'fiyat okunmadan işlemde kullanılıyor.'),
+ bg('Sonuç hesaplanmadan yazdırılıyor',swp('tutar = adet * fiyat','Yaz: tutar'),'tutar hesaplanmadan yazdırılıyor.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: tutar','Yaz: fiyat'),'Toplam tutar tutar değişkenindedir.')]}),
+()=>({goal:'Verilen para ve ürün tutarı okunur, para üstü yazdırılır.',items:[S(),io('Oku: verilen, tutar'),pr('ustu = verilen - tutar'),io('Yaz: ustu'),E()],bugs:[
+ bg('Çıkarma işleminde sayıların sırası ters',set('ustu = verilen - tutar','ustu = tutar - verilen'),'Verilen paradan tutar çıkarılmalı.'),
+ bg('Çıkarma yerine toplama yapılıyor',set('ustu = verilen - tutar','ustu = verilen + tutar'),'Para üstü fark olduğu için çıkarma gerekir.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: ustu','Yaz: tutar'),'Para üstü ustu değişkenindedir.'),
+ bg('Hesaplama, değerler okunmadan önce yapılıyor',swp('Oku: verilen, tutar','ustu = verilen - tutar'),'Değerler okunmadan para üstü hesaplanıyor.')]}),
+()=>({goal:'Saat cinsinden verilen süre dakikaya çevrilip yazdırılır.',items:[S(),io('Oku: saat'),pr('dk = saat * 60'),io('Yaz: dk'),E()],bugs:[
+ bg('Çarpma yerine bölme yapılıyor',set('dk = saat * 60','dk = saat / 60'),'Saat dakikaya çevrilirken 60 ile çarpılır.'),
+ bg('Çarpma yerine toplama yapılıyor',set('dk = saat * 60','dk = saat + 60'),'1 saat 60 dakikadır; saat * 60 olmalı.'),
+ bg('Yanlış sayıyla çarpılıyor',set('dk = saat * 60','dk = saat * 24'),'Bir saatte 60 dakika vardır, 24 değil.'),
+ bg('Sonuç yerine yanlış değişken yazdırılıyor',set('Yaz: dk','Yaz: saat'),'Çevrilen değer dk değişkenindedir.')]}),
+()=>({goal:'Okunan sayı negatifse “Negatif”, değilse “Negatif değil” yazılır.',items:[S(),io('Oku: x'),dc('x < 0?'),{br:[io('Yaz: Negatif'),io('Yaz: Negatif değil')]},E()],bugs:[
+ bg('Karşılaştırma işaretinin yönü ters',set('x < 0?','x > 0?'),'Negatif sayı 0’dan küçüktür: x < 0.'),
+ bg('Sınır değer yanlış kola gidiyor (eşitlik fazladan eklenmiş)',set('x < 0?','x <= 0?'),'0 negatif değildir; koşul x < 0 olmalı.'),
+ bg('Kollardaki çıktılar birbiriyle yer değiştirmiş',swp('Yaz: Negatif','Yaz: Negatif değil'),'Evet kolunda “Negatif” yazılmalı.')]}),
+()=>({goal:'Boyu 120 cm ve üzeri olan çocuk trene binebilir.',items:[S(),io('Oku: boy'),dc('boy >= 120?'),{br:[io('Yaz: Biner'),io('Yaz: Binemez')]},E()],bugs:[
+ bg('Sınır değer yanlış kola gidiyor (eşitlik unutulmuş)',set('boy >= 120?','boy > 120?'),'Boyu tam 120 olan da binebilmeli: boy >= 120.'),
+ bg('Karşılaştırma işaretinin yönü ters',set('boy >= 120?','boy <= 120?'),'Uzun olanlar binebilmeli: boy >= 120.'),
+ bg('Kollardaki çıktılar birbiriyle yer değiştirmiş',swp('Yaz: Biner','Yaz: Binemez'),'Koşul doğruysa “Biner” yazılmalı.')]}),
+()=>({goal:'Şifre 1234 ise “Giriş başarılı”, değilse “Hatalı şifre” yazılır.',items:[S(),io('Oku: sifre'),dc('sifre == 1234?'),{br:[io('Yaz: Giriş başarılı'),io('Yaz: Hatalı şifre')]},E()],bugs:[
+ bg('Karşılaştırma yerine atama işareti kullanılmış',set('sifre == 1234?','sifre = 1234?'),'Karşılaştırma için == kullanılır; = atama yapar.'),
+ bg('Eşit değil işareti yanlış yerde kullanılmış',set('sifre == 1234?','sifre != 1234?'),'Şifre eşitse giriş başarılı olmalı: ==.'),
+ bg('Kollardaki çıktılar birbiriyle yer değiştirmiş',swp('Yaz: Giriş başarılı','Yaz: Hatalı şifre'),'Şifre doğruysa “Giriş başarılı” yazılmalı.')]}),
+()=>({goal:'Sıcaklık 15’in altındaysa “Mont giy”, değilse “Tişört giy” yazılır.',items:[S(),io('Oku: derece'),dc('derece < 15?'),{br:[io('Yaz: Mont giy'),io('Yaz: Tişört giy')]},E()],bugs:[
+ bg('Karşılaştırma işaretinin yönü ters',set('derece < 15?','derece > 15?'),'Soğukta mont giyilir: derece < 15.'),
+ bg('Sınır değeri yanlış yazılmış',set('derece < 15?','derece < 150?'),'Sınır 15 olmalı, 150 değil.'),
+ bg('Kollardaki çıktılar birbiriyle yer değiştirmiş',swp('Yaz: Mont giy','Yaz: Tişört giy'),'Koşul doğruysa (soğuk) “Mont giy” yazılmalı.')]}),
+()=>({goal:'İki sayıdan büyük olanı yazdırılır.',items:[S(),io('Oku: a, b'),dc('a > b?'),{br:[io('Yaz: a büyük'),io('Yaz: b büyük')]},E()],bugs:[
+ bg('Karşılaştırma işaretinin yönü ters',set('a > b?','a < b?'),'a büyükse Evet kolu “a büyük” yazdığı için a > b sorulmalı.'),
+ bg('Kollardaki çıktılar birbiriyle yer değiştirmiş',swp('Yaz: a büyük','Yaz: b büyük'),'Evet kolunda “a büyük” olmalı.')]}),
+()=>({goal:'1’den N’e kadar olan sayılar yazdırılır.',items:[S(),io('Oku: N'),pr('i = 1'),{loop:{head:dc('i <= N?'),body:[io('Yaz: i'),pr('i = i + 1')]}},E()],bugs:[
+ bg('Koşul yüzünden son sayı yazdırılmıyor',cond(0,'i < N?'),'N de yazılmalı: koşul i <= N olmalı.'),
+ bg('Sayaç güncellenmiyor, döngü sonsuz',del('i = i + 1'),'i = i + 1 adımı yok; koşul hep doğru kalır.'),
+ bg('Sayaç ters yönde ilerliyor',set('i = i + 1','i = i - 1'),'i küçüldükçe i <= N hep doğru kalır.'),
+ bg('Sayaç yazdırmadan önce artırılıyor',swp('Yaz: i','i = i + 1'),'Önce yazdırılmalı, sonra artırılmalı; yoksa 1 atlanır.'),
+ bg('Sayaç yanlış değerden başlıyor',set('i = 1','i = 0'),'Sayılar 1’den başlamalı; 0 da yazdırılıyor.'),
+ bg('Sayaç her turda başa dönüyor',add(pr('i = 1'),1),'i = 1 döngünün içinde de var; sayaç ilerleyemez.')]}),
+()=>({goal:'1’den N’e kadar olan çift sayılar yazdırılır.',items:[S(),io('Oku: N'),pr('i = 2'),{loop:{head:dc('i <= N?'),body:[io('Yaz: i'),pr('i = i + 2')]}},E()],bugs:[
+ bg('Sayaç 1’er artıyor, tek sayılar da yazdırılıyor',set('i = i + 2','i = i + 1'),'Çift sayılar için sayaç 2’şer artmalı.'),
+ bg('Sayaç tek sayıdan başlıyor',set('i = 2','i = 1'),'Çift sayılar 2’den başlamalı.'),
+ bg('Koşul yüzünden son sayı yazdırılmıyor',cond(0,'i < N?'),'N çiftse o da yazılmalı: koşul i <= N olmalı.'),
+ bg('Sayaç güncellenmiyor, döngü sonsuz',del('i = i + 2'),'Sayaç artmadığı için koşul hep doğru kalır.')]}),
+()=>({goal:'Roket kalkışı: N’den 1’e geri sayılır, sonunda “Kalktı!” yazılır.',items:[S(),io('Oku: N'),pr('i = N'),{loop:{head:dc('i >= 1?'),body:[io('Yaz: i'),pr('i = i - 1')]}},io('Yaz: Kalktı!'),E()],bugs:[
+ bg('Sayaç yanlış yönde ilerliyor',set('i = i - 1','i = i + 1'),'Geri sayımda sayaç azalmalı; artarsa döngü hiç bitmez.'),
+ bg('Koşul yüzünden 1 yazdırılmıyor',cond(0,'i > 1?'),'1 de yazılmalı: koşul i >= 1 olmalı.'),
+ bg('Sayaç yanlış değerden başlıyor',set('i = N','i = 1'),'Geri sayım N’den başlamalı.'),
+ bg('Sayaç güncellenmiyor, döngü sonsuz',del('i = i - 1'),'i hiç azalmadığı için koşul hep doğru kalır.'),
+ bg('Kalkış mesajı döngünün içinde, her turda yazdırılıyor',into('Yaz: Kalktı!'),'“Kalktı!” geri sayım bittikten sonra bir kez yazılmalı.')]}),
+()=>({goal:'k sayısının çarpım tablosu (1’den 10’a kadar) yazdırılır.',items:[S(),io('Oku: k'),{loop:{head:nd('hex','i = 1 ... 10'),body:[io('Yaz: k * i')]}},E()],bugs:[
+ bg('Döngü aralığı yüzünden son satır yazılmıyor',cond(0,'i = 1 ... 9'),'10 da yazılmalı: aralık 1 ... 10 olmalı.'),
+ bg('Döngü aralığı yanlış değerden başlıyor',cond(0,'i = 0 ... 10'),'Tablo 1’den başlar; 0 satırı fazla.'),
+ bg('Çarpma yerine toplama yazdırılıyor',set('Yaz: k * i','Yaz: k + i'),'Çarpım tablosunda k * i yazdırılır.')]}),
+()=>({goal:'N öğrencinin notu okunur, sınıf ortalaması yazdırılır.',items:[S(),io('Oku: N'),pr('t = 0'),{loop:{head:nd('hex','i = 1 ... N'),body:[io('Oku: not'),pr('t = t + not')]}},pr('ort = t / N'),io('Yaz: ort'),E()],bugs:[
+ bg('Toplam değişkenine başlangıç değeri verilmemiş',del('t = 0'),'t tanımlanmadan t = t + not yapılamaz.'),
+ bg('Toplam değişkeni her turda sıfırlanıyor',add(pr('t = 0'),1),'t = 0 döngünün içinde de var; önceki notlar kayboluyor.'),
+ bg('Biriktirme yerine her turda üzerine yazılıyor',set('t = t + not','t = not'),'t yalnızca son notu tutar; t = t + not olmalı.'),
+ bg('Ortalamada bölme yerine çarpma yapılıyor',set('ort = t / N','ort = t * N'),'Ortalama için toplam N’e bölünür.'),
+ bg('Toplam yanlış sayıya bölünüyor',set('ort = t / N','ort = t / 2'),'Öğrenci sayısı N olduğu için N’e bölünmeli.'),
+ bg('Ortalama döngünün içinde, her turda hesaplanıyor',into('ort = t / N'),'Ortalama, tüm notlar toplandıktan sonra bir kez hesaplanmalı.'),
+ bg('Not, okunmadan önce toplanıyor',swp('Oku: not','t = t + not'),'Önce not okunmalı, sonra toplanmalı.')]}),
+()=>({goal:'Her gün 10 TL biriktirerek 100 TL’ye kaç günde ulaşıldığı yazdırılır.',items:[S(),pr('para = 0'),pr('gun = 0'),{loop:{head:dc('para < 100?'),body:[pr('para = para + 10'),pr('gun = gun + 1')]}},io('Yaz: gun'),E()],bugs:[
+ bg('Koşul yüzünden bir gün fazla sayılıyor',cond(0,'para <= 100?'),'para 100 olunca durmalı: koşul para < 100 olmalı.'),
+ bg('Para hiç artmıyor, döngü sonsuz',del('para = para + 10'),'para artmadığı için koşul hep doğru kalır.'),
+ bg('Biriktirme yerine her turda üzerine yazılıyor',set('para = para + 10','para = 10'),'para her turda 10 olur; para = para + 10 olmalı.'),
+ bg('Gün sayacı güncellenmiyor',del('gun = gun + 1'),'gun hiç artmadığı için sonuç hep 0 çıkar.'),
+ bg('Gün sayacı her turda sıfırlanıyor',add(pr('gun = 0'),1),'gun = 0 döngünün içinde de var; sayaç ilerleyemez.'),
+ bg('Para başlangıçta 100 verilmiş, döngü hiç çalışmıyor',set('para = 0','para = 100'),'Birikim 0’dan başlamalı.'),
+ bg('Çıktı döngünün içinde, her turda yazdırılıyor',into('Yaz: gun'),'Gün sayısı, döngü bittikten sonra bir kez yazdırılmalı.')]})
+);
+const SE={noS:1,noE:1,noSE:1};
 const FA={
-noS:{d:'BAŞLA adımı eksik',a:it=>{it.shift();return 'Akışın başında BAŞLA (oval) yok. Her akış şeması BAŞLA ile başlamalıdır.'}},
-noE:{d:'BİTİR adımı eksik',a:it=>{it.pop();return 'Akışın sonunda BİTİR (oval) yok. Her akış şeması BİTİR ile bitmelidir.'}},
-noSE:{d:'BAŞLA ve BİTİR adımlarının ikisi de eksik',a:it=>{it.shift();it.pop();return 'Şemada hem BAŞLA hem BİTİR ovali yok. İkisi de eklenmeli.'}},
-cnt:{d:'Sayaç her döngüde yeniden sıfırlanıyor',c:it=>{const l=it.find(i=>i.loop);return l&&l.loop.body.some(n=>n.t=='i = i + 1')},a:it=>{it.find(i=>i.loop).loop.body.unshift(pr('i = 1'));return 'Döngünün içine “i = 1” konmuş: sayaç her turda başa dönüyor, hiç ilerlemiyor ve döngü bitmiyor. Başlangıç atamaları döngünün dışında olmalı.'}},
-rst:{d:'Toplam/çarpım değişkeni her döngüde baştan başlıyor',c:acc,a:it=>{const g=acc(it),z=g.m=='+'?0:1;g.lp.body.unshift(pr(`${g.v} = ${z}`));return `Döngünün içine “${g.v} = ${z}” konmuş: ${g.v} her turda baştan başlıyor, önceki sonuçlar kayboluyor. Bu atama döngüden önce, bir kez yapılmalı.`}},
-zero:{d:'Çarpım değişkenine başlangıçta 0 verilmiş',c:it=>{const g=acc(it);return g&&g.m=='*'},a:it=>{const g=acc(it);it.find(i=>i.k&&i.t==g.v+' = 1').t=g.v+' = 0';return `“${g.v} = 0” yazılmış. Çarpımda 0 her şeyi yutar, sonuç hep 0 çıkar. Başlangıç değeri 1 olmalı.`}},
-nob:{d:'Döngü sonundan geri dönüş oku eksik',c:hasLp,a:(it,f)=>{f.noback=1;return 'Döngü gövdesinin sonundan başa dönen ok çizilmemiş. Ok olmazsa döngü tekrar edemez.'}},
-bad:{d:'Döngü oku yanlış adıma gidiyor',c:hasLp,a:(it,f)=>{f.badback=1;return 'Döngü sonundaki ok koşul/döngü adımına değil, bir önceki adıma gidiyor. Ok, koşulun kontrol edildiği adıma dönmeli.'}},
-yn:{d:'Evet/Hayır yönleri ters çizilmiş',c:it=>it.some(i=>i.br||(i.loop&&i.loop.head.k=='dec')),a:(it,f)=>{f.swap=it.some(i=>i.loop&&i.loop.head.k=='dec');f.swapbr=it.some(i=>i.br);return 'Karar adımında Evet ve Hayır yazıları ters yere konmuş; koşul doğruyken yanlış kola gidiliyor.'}}
+noS:{d:'BAŞLA adımı eksik',a:it=>{it.shift();return 'Akışın başında BAŞLA (oval) yok.'}},
+noE:{d:'BİTİR adımı eksik',a:it=>{it.pop();return 'Akışın sonunda BİTİR (oval) yok.'}},
+noSE:{d:'BAŞLA ve BİTİR adımlarının ikisi de eksik',a:it=>{it.shift();it.pop();return 'Şemada hem BAŞLA hem BİTİR ovali yok.'}},
+nob:{d:'Döngü sonundan geri dönüş oku eksik',c:it=>it.some(i=>i.loop),a:(it,f)=>{f.noback=1;return 'Döngü sonundan başa dönen ok yok; döngü tekrar edemez.'}},
+bad:{d:'Döngü oku yanlış adıma gidiyor',c:it=>it.some(i=>i.loop),a:(it,f)=>{f.badback=1;return 'Ok, koşulun kontrol edildiği adıma dönmeli.'}},
+yn:{d:'Evet/Hayır yönleri ters çizilmiş',c:it=>it.some(i=>i.loop&&i.loop.head.k=='dec'),a:(it,f)=>{f.swap=it.some(i=>i.loop&&i.loop.head.k=='dec');f.swapbr=it.some(i=>i.br);return 'Evet ve Hayır yazıları ters yere konmuş.'}}
 };
-function genQ1(){const items=pick(T)(),ok=Object.keys(FA).filter(k=>!FA[k].c||FA[k].c(items)),t=pick(['shape','shape',...ok]),fl={},sd=n=>`Adım ${n.id+1} (“${n.t}”) yanlış şekille çizilmiş`;
- let ex,d,over={},e;
- if(t!='shape')ex=FA[t].a(items,fl);
+let lastP=-1;
+function genQ1(){let pi;do pi=R(P.length);while(rq.includes(pi));rq.push(pi);if(rq.length>8)rq.shift();
+ const p=P[pi](),items=p.items,fl={},sd=n=>`Adım ${n.id+1} (“${n.t}”) yanlış şekille çizilmiş`;
+ const arrows=['nob','bad','yn'].filter(k=>!FA[k].c||FA[k].c(items));
+ const algo=[...p.bugs,...arrows.map(k=>({d:FA[k].d,a:it=>{FA[k].a(it,fl)},x:FA[k].a([...items],{})}))];
+ const r=Math.random(),type=r<.05?'se':r<.17?'shape':'algo';
+ let d,ex,e,bug,over={};
+ if(type=='se'){const f=FA[pick(['noS','noE','noSE'])];d=f.d;ex=f.a(items)}
+ else if(type=='algo'){bug=Math.random()<.85?pick(p.bugs):pick(algo.slice(p.bugs.length).concat(p.bugs));bug.a(items);d=bug.d;ex=bug.x}
  const L=nodesOf(items);
- if(t=='shape'){e=pick(L);const w=pick(Object.keys(K).filter(k=>k!=e.k));over={[e.id]:w};d=sd(e);ex=`Adım ${e.id+1} (“${esc(e.t)}”) için ${K[e.k][1]} kullanılmalıydı; şemada ${K[w][1]} çizilmiş. ${K[e.k][2]}`}else d=FA[t].d;
- const oth=ok.filter(k=>k!=t&&!(t=='noSE'&&(k=='noS'||k=='noE'))).map(k=>FA[k].d),sh=shuf(L.filter(n=>n!==e)).slice(0,3).map(sd);
- const all=shuf([d,...shuf([...shuf(oth).slice(0,2),...sh]).slice(0,3)]);
- return{items,over,fl,opts:all,ans:all.indexOf(d),sel:null,txt:'Bu akış şemasında küçük bir hata var. Hatayı bul.',exp:ex}}
-function genQ2(){const items=pick(T)(),L=nodesOf(items),dh=L.filter(n=>n.k=='dec'||n.k=='hex'),h=dh.length&&R(10)<6?pick(dh):pick(L),ks=shuf([h.k,...shuf(Object.keys(K).filter(k=>k!=h.k)).slice(0,3)]);
- return{items,hide:h.id,opts:ks,ans:ks.indexOf(h.k),sel:null,txt:'“?” işaretli adımın şekli gizlendi. Bu adım hangi şekille çizilir?',
+ if(type=='shape'){e=pick(L.filter(n=>n.k!='term'));const w=pick(Object.keys(K).filter(k=>k!=e.k));over={[e.id]:w};d=sd(e);ex=`Adım ${e.id+1} (“${esc(e.t)}”) için ${K[e.k][1]} kullanılmalıydı. ${K[e.k][2]}`}
+ const G=[/yer değiştirmiş|işaretinin yönü|yanlış değerle karşılaştırılıyor/,/okunmadan/];
+ const wrong=shuf([...new Set(algo.map(b=>b.d))].filter(x=>x!=d&&!G.some(g=>g.test(x)&&g.test(d))));
+ const extra=shuf(L.filter(n=>n!==e&&n.k!='term')).slice(0,1).map(sd);
+ const set4=new Set([d,...wrong.slice(0,2),...(Math.random()<.5?extra:wrong.slice(2,3))]);
+ for(const n of shuf(L.filter(n=>n!==e&&n.k!='term'))){if(set4.size>=4)break;set4.add(sd(n))}
+ const all=shuf([...set4]);
+ return{items,over,fl,opts:all,ans:all.indexOf(d),sel:null,txt:`<span class="hint">Amaç: ${p.goal}</span><br>Bu şemada bir hata var. Hatayı bul.`,exp:ex}}
+
+/* ---- Soru 2: boşluk doldurma (yazı) + şekil bilme ---- */
+const norm=s=>String(s).replace(/[İIı]/g,'i').toLowerCase().trim();
+let turn=0;
+function genShape(){const items=pickP()().items,L=nodesOf(items),h=pick(L.filter(n=>n.k!='term')),ks=shuf([h.k,...shuf(Object.keys(K).filter(k=>k!=h.k)).slice(0,3)]);
+ return{type:'shape',items,hide:h.id,opts:ks,ans:ks.indexOf(h.k),sel:null,txt:'“?” işaretli adımın şekli gizlendi. Bu adım hangi şekille çizilir?',
  exp:`“${esc(h.t)}” adımı ${K[h.k][1]} ile çizilir (${K[h.k][0]}). ${K[h.k][2]}`}}
+const DS={
+'Oku: a, b':['Yaz: a, b','Oku: s','Oku: a'],
+'s = a - b':['s = b - a','s = a + b','a = s - b'],
+'Yaz: s':['Oku: s','Yaz: a','Yaz: i'],
+'Oku: a, b, c':['Oku: a, b','Yaz: a, b, c','Oku: ort'],
+'ort = (a + b + c) / 3':['ort = a + b + c / 3','ort = (a + b + c) / 2','ort = (a + b + c) * 3'],
+'Yaz: ort':['Oku: ort','Yaz: a','Yaz: a, b, c'],
+'Oku: not':['Yaz: not','Oku: Geçti','not = 50'],
+'not >= 50?':['not > 50?','not <= 50?','not < 50?'],
+'Yaz: Geçti':['Yaz: Kaldı','Oku: Geçti','Yaz: not'],
+'Yaz: Kaldı':['Yaz: Geçti','Oku: Kaldı','Yaz: not'],
+'Oku: n':['Yaz: n','n = 2','Oku: Çift'],
+'n % 2 == 0?':['n / 2 == 0?','n % 2 == 1?','n % 0 == 2?'],
+'Yaz: Çift':['Yaz: Tek','Oku: Çift','Yaz: n'],
+'Yaz: Tek':['Yaz: Çift','Oku: Tek','Yaz: n'],
+'Oku: fiyat':['Yaz: fiyat','Oku: net','fiyat = 100'],
+'fiyat > 100?':['fiyat < 100?','fiyat >= 100?','net > 100?'],
+'net = fiyat * 0.9':['net = fiyat * 0.1','net = fiyat - 10','net = fiyat'],
+'net = fiyat':['net = fiyat * 0.9','net = 100','fiyat = net'],
+'Yaz: net':['Yaz: fiyat','Oku: net','Yaz: 0.9'],
+'Oku: N':['Yaz: N','N = 1','Oku: t'],
+'t = 0':['t = 1','t = N','t = i'],
+'i = 1':['i = 0','i = N','i = 2'],
+'i <= N?':['i < N?','i >= N?','i == N?'],
+'t = t + i':['t = i','t = t + 1','t = t + N'],
+'i = i + 1':['i = i - 1','i = i + 2','i = 1'],
+'Yaz: t':['Yaz: i','Yaz: N','Oku: t'],
+'f = 1':['f = 0','f = N','f = i'],
+'i = 1 ... N':['i = 0 ... N','i = 1 ... N-1','i = N ... 1'],
+'f = f * i':['f = f + i','f = i','f = f * N'],
+'Yaz: f':['Yaz: i','Yaz: N','Oku: f'],
+'s = 0':['s = 1','s = N','s = i'],
+'s = s + i * i':['s = s + i * 2','s = i * i','s = s + i']
+};
+Object.assign(DS,{
+'Oku: r':['Yaz: r','r = 3.14','Oku: alan'],
+'alan = 3.14 * r * r':['alan = 3.14 * r * 2','alan = 2 * 3.14 * r','alan = 3.14 + r * r'],
+'Yaz: alan':['Yaz: r','Oku: alan','Yaz: 3.14'],
+'Oku: c':['Yaz: c','Oku: f','c = 32'],
+'f = c * 9 / 5 + 32':['f = c * 5 / 9 + 32','f = c * 9 / 5','f = c + 9 / 5 + 32'],
+'Oku: en, boy':['Oku: en','Yaz: en, boy','Oku: cevre'],
+'cevre = 2 * (en + boy)':['cevre = 2 * en + boy','cevre = en * boy','cevre = 2 * (en * boy)'],
+'Yaz: cevre':['Yaz: en','Oku: cevre','Yaz: boy'],
+'Oku: dogum':['Yaz: dogum','Oku: yas','dogum = 2026'],
+'yas = 2026 - dogum':['yas = dogum - 2026','yas = 2026 + dogum','yas = 2026 * dogum'],
+'Yaz: yas':['Yaz: dogum','Oku: yas','Yaz: 2026'],
+'Oku: adet, fiyat':['Oku: adet','Yaz: adet, fiyat','Oku: tutar'],
+'tutar = adet * fiyat':['tutar = adet + fiyat','tutar = adet - fiyat','tutar = adet / fiyat'],
+'Yaz: tutar':['Yaz: adet','Oku: tutar','Yaz: fiyat'],
+'Oku: verilen, tutar':['Oku: verilen','Yaz: verilen, tutar','Oku: ustu'],
+'ustu = verilen - tutar':['ustu = tutar - verilen','ustu = verilen + tutar','ustu = verilen * tutar'],
+'Yaz: ustu':['Yaz: tutar','Oku: ustu','Yaz: verilen'],
+'Oku: saat':['Yaz: saat','Oku: dk','saat = 60'],
+'dk = saat * 60':['dk = saat / 60','dk = saat + 60','dk = saat * 24'],
+'Yaz: dk':['Yaz: saat','Oku: dk','Yaz: 60'],
+'Oku: x':['Yaz: x','x = 0','Oku: Negatif'],
+'x < 0?':['x > 0?','x <= 0?','x == 0?'],
+'Yaz: Negatif':['Yaz: Negatif değil','Oku: Negatif','Yaz: x'],
+'Yaz: Negatif değil':['Yaz: Negatif','Oku: Negatif değil','Yaz: x'],
+'Oku: boy':['Yaz: boy','boy = 120','Oku: Biner'],
+'boy >= 120?':['boy > 120?','boy <= 120?','boy < 120?'],
+'Yaz: Biner':['Yaz: Binemez','Oku: Biner','Yaz: boy'],
+'Yaz: Binemez':['Yaz: Biner','Oku: Binemez','Yaz: boy'],
+'Oku: sifre':['Yaz: sifre','sifre = 1234','Oku: 1234'],
+'sifre == 1234?':['sifre = 1234?','sifre != 1234?','sifre > 1234?'],
+'Yaz: Giriş başarılı':['Yaz: Hatalı şifre','Oku: Giriş başarılı','Yaz: sifre'],
+'Yaz: Hatalı şifre':['Yaz: Giriş başarılı','Oku: Hatalı şifre','Yaz: sifre'],
+'Oku: derece':['Yaz: derece','derece = 15','Oku: Mont giy'],
+'derece < 15?':['derece > 15?','derece <= 15?','derece < 150?'],
+'Yaz: Mont giy':['Yaz: Tişört giy','Oku: Mont giy','Yaz: derece'],
+'Yaz: Tişört giy':['Yaz: Mont giy','Oku: Tişört giy','Yaz: derece'],
+'a > b?':['a < b?','a >= b?','a == b?'],
+'Yaz: a büyük':['Yaz: b büyük','Oku: a büyük','Yaz: a'],
+'Yaz: b büyük':['Yaz: a büyük','Oku: b büyük','Yaz: b'],
+'Yaz: i':['Yaz: N','Oku: i','Yaz: i + 1'],
+'i = 2':['i = 1','i = 0','i = N'],
+'i = i + 2':['i = i + 1','i = i - 2','i = 2'],
+'i = N':['i = 1','i = 0','N = i'],
+'i >= 1?':['i > 1?','i <= 1?','i >= 0?'],
+'i = i - 1':['i = i + 1','i = i - 2','i = 1'],
+'Yaz: Kalktı!':['Oku: Kalktı!','Yaz: Bitti','Yaz: i'],
+'Oku: k':['Yaz: k','k = 1','Oku: i'],
+'i = 1 ... 10':['i = 0 ... 10','i = 1 ... 9','i = 10 ... 1'],
+'Yaz: k * i':['Yaz: k + i','Yaz: i * i','Yaz: k'],
+'t = t + not':['t = not','t = t + N','t = t * not'],
+'ort = t / N':['ort = t * N','ort = t / 2','ort = t - N'],
+'para = 0':['para = 100','para = 10','gun = 0'],
+'gun = 0':['gun = 1','gun = 100','para = 0'],
+'para < 100?':['para <= 100?','para > 100?','gun < 100?'],
+'para = para + 10':['para = 10','para = para + 1','para = para - 10'],
+'gun = gun + 1':['gun = 1','gun = gun + 10','gun = gun - 1'],
+'Yaz: gun':['Yaz: para','Oku: gun','Yaz: 100']
+});
+const rq=[],rp=[];
+function pickP(){let i;do i=R(P.length);while(rp.includes(i));rp.push(i);if(rp.length>8)rp.shift();return P[i]}
+function genFill(){const p=pickP()(),L=nodesOf(p.items),h=pick(L.filter(n=>n.k!='term'));
+ const opts=shuf([h.t,...DS[h.t]]);
+ return{type:'fill',items:p.items,blank:h.id,k:h.k,opts,ans:opts.indexOf(h.t),sel:null,txt:`<span class="hint">Amaç: ${p.goal}</span><br>Şekil verildi, içindeki yazı boş. “?” işaretli adıma hangisi yazılmalı?`,exp:`Bu adıma <code>${esc(h.t)}</code> yazılmalı.`}}
+function genQ2(){return turn++%3==2?genShape():genFill()}
+
+/* ---- Soru 4: trace table ---- */
+const TR=[
+()=>{const n=3+R(3);return sim('1’den N’e kadar toplam',n,{t:0,i:1},'i <= '+n,v=>v.i<=n,[['t = t + i',v=>v.t+=v.i],['i = i + 1',v=>v.i++]],'t')},
+()=>{const n=3+R(3);return sim('Faktöriyel',n,{f:1,i:1},'i <= '+n,v=>v.i<=n,[['f = f * i',v=>v.f*=v.i],['i = i + 1',v=>v.i++]],'f')},
+()=>{const n=7+R(5);return sim('Çift sayıların toplamı',n,{t:0,i:2},'i <= '+n,v=>v.i<=n,[['t = t + i',v=>v.t+=v.i],['i = i + 2',v=>v.i+=2]],'t')},
+()=>{const n=4+R(3);return sim('Geriye sayarak toplam',n,{s:0,i:n},'i >= 1',v=>v.i>=1,[['s = s + i',v=>v.s+=v.i],['i = i - 1',v=>v.i--]],'s')},
+()=>{const n=20+R(40);return sim('İkiye katlama',n,{x:1+R(3),say:0},'x < '+n,v=>v.x<n,[['x = x * 2',v=>v.x*=2],['say = say + 1',v=>v.say++]],'say')},
+()=>{const n=3+R(3);return sim('Karelerin toplamı',n,{s:0,i:1},'i <= '+n,v=>v.i<=n,[['s = s + i * i',v=>v.s+=v.i*v.i],['i = i + 1',v=>v.i++]],'s')},
+()=>{const n=14+R(14);return sim('Tekrarlı çıkarma (bölme)',n,{k:n,b:0},'k >= 4',v=>v.k>=4,[['k = k - 4',v=>v.k-=4],['b = b + 1',v=>v.b++]],'b')}
+];
+function sim(name,n,init,ctext,test,steps,out){const v={...init},vars=Object.keys(init),rows=[];
+ while(test(v)){steps.forEach(s=>s[1](v));rows.push(['E',...vars.map(k=>v[k])])}
+ rows.push(['H',...vars.map(()=>null)]);
+ const items=[S(),...vars.map(k=>pr(`${k} = ${init[k]}`)),{loop:{head:dc(ctext+'?'),body:steps.map(s=>pr(s[0]))}},io('Yaz: '+out),E()];nodesOf(items);
+ return{name,items,vars,init,ctext,rows,out,result:v[out]}}
+function genQ4(){const t=pick(TR)(),cells=[],blank=(a,show)=>{cells.push(String(a));return show?null:cells.length-1};
+ const body=t.rows.map((r,ri)=>r.map((x,ci)=>{if(x===null)return{s:'—'};if(Math.random()<(ci?.6:.35))return{c:blank(x)};return{s:x}}));
+ if(!body.some(r=>r.some(c=>c.c!=null)))body[0][1]={c:blank(t.rows[0][1])};
+ const res={c:blank(t.result)};
+ return{...t,body,res,cells,val:cells.map(()=>''),sel:null,txt:`<span class="hint">${t.name}</span><br>Şemayı adım adım çalıştır, tablodaki boş kutuları doldur.`}}
+const cellOk=(v,a)=>{const x=norm(v);return a=='E'?x=='e'||x=='evet':a=='H'?x=='h'||x=='hayir':x!==''&&Number(x)===Number(a)};
 
 /* ---- Soru 3: döngü görevleri ---- */
 const TASKS=[
@@ -194,15 +470,28 @@ function loopItems(sp,m={}){const pre=[...sp.pre];if(m.init)pre[sp.bi[0]]=sp.bi[
  return[S(),...pre.map(mk),{loop:{head:dc((m.cond?sp.bc:sp.cond)+'?'),body:b}},...sp.after.map(mk),E()]}
 function genQ3(){const sp=pick(TASKS)(),ms=shuf(MUT).slice(0,3);
  const opts=shuf([{m:{},why:'Doğru: başlangıç, koşul, gövde ve sayaç güncellemesi doğru sırada.',ok:1},...ms.map(([k,w])=>({m:{[k]:1},why:'Hatalı: '+w}))]);
- opts.forEach(o=>o.svg=chart(loopItems(sp,o.m),{swap:o.m.swap}));
+ opts.forEach(o=>o.svg=chart(loopItems(sp,o.m),{swap:o.m.swap,tight:1}));
  return{txt:`Görev: ${sp.txt} Hangi akış şeması bu görevi doğru yapar?`,opts,ans:opts.findIndex(o=>o.ok),sel:null}}
 
 /* ---- arayüz ---- */
-const M={q1:{t:'Şemada hatayı bul',d:'Şemada küçük bir hata gizli: yanlış şekil, eksik BAŞLA/BİTİR, yanlış ok, hatalı sayaç…',gen:genQ1},q2:{t:'Şekli tahmin et',d:'Şeması verilir, şekli gizlenir; doğru şekli seç.',gen:genQ2},q3:{t:'Doğru döngü şemasını seç',d:'Basit bir görev verilir; dört şemadan hangisi doğru?',gen:genQ3}};
+const M={q1:{t:'Şemada hatayı bul',d:'Şemada küçük bir hata gizli: yanlış şekil, eksik BAŞLA/BİTİR, yanlış ok, hatalı sayaç…',gen:genQ1},q2:{t:'Boşluk doldur',d:'Bazen şeklin içine yazılacak ifadeyi, bazen gizlenen şekli seçersin.',gen:genQ2},q3:{t:'Doğru döngü şemasını seç',d:'Basit bir görev verilir; dört şemadan hangisi doğru?',gen:genQ3},q4:{t:'Trace table',d:'Değişkenlerin değerlerini tur tur takip et.',gen:genQ4}};
 Object.values(M).forEach(m=>Object.assign(m,{h:[],i:-1,ok:0,n:0,st:0}));
 const cl=(q,i)=>q.sel==null?'':i==q.ans?'ok':i==q.sel?'bad':'dim';
+function fillView(q,a){return`<div class="two"><div class="cbox">${chart(q.items,a?{}:{blank:q.blank})}</div><div class="opts">
+ <div style="display:flex;gap:10px;align-items:center">${icon(q.k)}<b>${K[q.k][0]}</b></div>
+ ${q.opts.map((o,i)=>`<button class="opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}><span class="lt">${'ABCD'[i]}</span><code>${esc(o)}</code></button>`).join('')}${a?exp(q):''}</div></div>`}
+function traceView(q,a){const inp=i=>`<input class="cell ${a?(cellOk(q.val[i],q.cells[i])?'ok':'bad'):''}" data-v="${i}" value="${esc(q.val[i]).replace(/"/g,'&quot;')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Boş kutu ${i+1}" ${a?'disabled':''}>${a&&!cellOk(q.val[i],q.cells[i])?`<span class="fix">Doğrusu: ${q.cells[i]}</span>`:''}`;
+ const td=c=>`<td>${c.c!=null?inp(c.c):c.s}</td>`;
+ return`<div class="two"><div class="cbox">${chart(q.items)}</div><div><div class="tw"><table><thead><tr><th>Tur</th><th>${q.ctext}?</th>${q.vars.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>
+ <tr><td>Baş</td><td>—</td>${q.vars.map(v=>`<td>${q.init[v]}</td>`).join('')}</tr>
+ ${q.body.map((r,i)=>`<tr><td>${i==q.body.length-1?'Çıkış':i+1}</td>${r.map(td).join('')}</tr>`).join('')}
+ </tbody></table></div><p class="hint" style="margin:10px 0">Koşul sütununa E (Evet) veya H (Hayır) yaz. Değişken sütunlarına o turun sonundaki değeri yaz.</p>
+ <table><tr><th>Ekrana yazılan (${q.out})</th>${td(q.res)}</tr></table>
+ ${a?`<div class="exp ${q.sel==1?'g':'r'}"><b>${q.sel==1?'Hepsi doğru!':'Hatalı kutular var.'}</b> ${q.cells.filter((c,i)=>cellOk(q.val[i],c)).length} / ${q.cells.length} kutu doğru.</div>`:'<button class="nb chk" data-a="c" style="margin-top:12px;width:100%">Kontrol et</button>'}</div></div>`}
 function view(k){const m=M[k],q=m.h[m.i],a=q.sel!=null;let b;
- if(k=='q3')b=`<div class="grid4">${q.opts.map((o,i)=>`<button class="card-opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}><span class="lt">${'ABCD'[i]}</span>${o.svg}${a?`<p class="why">${o.why}</p>`:''}</button>`).join('')}</div>`;
+ if(k=='q4')b=traceView(q,a);
+ else if(q.type=='fill')b=fillView(q,a);
+ else if(k=='q3')b=`<div class="grid4">${q.opts.map((o,i)=>`<button class="card-opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}><span class="lt">${'ABCD'[i]}</span>${o.svg}${a?`<p class="why">${o.why}</p>`:''}</button>`).join('')}</div>`;
  else{const c=k=='q1'?chart(q.items,{over:q.over,nums:true,...q.fl}):chart(q.items,{hide:q.hide});
   const op=q.opts.map((o,i)=>`<button class="opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}>${k=='q1'?`<span class="lt">${'ABCD'[i]}</span>${esc(o)}`:`${icon(o)}<span><b>${K[o][1][0].toUpperCase()+K[o][1].slice(1)}</b></span>`}</button>`).join('');
   b=`<div class="two"><div class="cbox">${c}</div><div class="opts">${op}${a?exp(q):''}</div></div>`}
@@ -214,10 +503,16 @@ const exp=q=>`<div class="exp ${q.sel==q.ans?'g':'r'}"><b>${q.sel==q.ans?'Doğru
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i],[data-a]');if(!b)return;const k=b.closest('[data-k]').dataset.k,m=M[k];
  if(b.dataset.a=='p'){if(m.i>0)m.i--}
  else if(b.dataset.a=='n'){if(m.i<m.h.length-1)m.i++;else{m.h.push(m.gen());m.i++}}
- else{const q=m.h[m.i];if(q.sel!=null)return;q.sel=+b.dataset.i;m.n++;if(q.sel==q.ans){m.ok++;m.st++}else m.st=0}
+ else{const q=m.h[m.i];if(q.sel!=null)return;let ok;
+  if(b.dataset.a=='c'){if(q.val.every(v=>!v.trim())){b.closest('[data-k]').querySelector('[data-v]').focus();return}
+   ok=q.cells.every((c,i)=>cellOk(q.val[i],c));q.sel=ok?1:0}
+  else{q.sel=+b.dataset.i;ok=q.sel==q.ans}
+  m.n++;if(ok){m.ok++;m.st++}else m.st=0}
  view(k)});
 document.getElementById('legend').innerHTML=Object.keys(K).map(k=>`<div class="lg">${icon(k)}<div><b>${K[k][0]}</b><small>${K[k][1]}</small></div></div>`).join('');
-['q1','q2','q3'].forEach(k=>{M[k].h.push(M[k].gen());M[k].i=0;view(k)});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-v]');if(!t)return;const m=M[t.closest('[data-k]').dataset.k],q=m.h[m.i];q.val[+t.dataset.v]=t.value});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('[data-v]'))e.target.closest('[data-k]').querySelector('[data-a="c"]')?.click()});
+['q1','q2','q3','q4'].forEach(k=>{M[k].h.push(M[k].gen());M[k].i=0;view(k)});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab))});
 </script>
 </body>
