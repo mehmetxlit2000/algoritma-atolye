@@ -314,10 +314,12 @@ function genQ1(){let pi;do pi=R(P.length);while(rq.includes(pi));rq.push(pi);if(
  const arrows=['nob','bad','yn'].filter(k=>!FA[k].c||FA[k].c(items));
  const algo=[...p.bugs,...arrows.map(k=>({d:FA[k].d,a:it=>{FA[k].a(it,fl)},x:FA[k].a([...items],{})}))];
  const r=Math.random(),type=r<.05?'se':r<.17?'shape':'algo';
- let d,ex,e,bug,over={};
+ let d,ex,e,bug,wh,over={};
  if(type=='se'){const f=FA[pick(['noS','noE','noSE'])];d=f.d;ex=f.a(items)}
- else if(type=='algo'){bug=Math.random()<.85?pick(p.bugs):pick(algo.slice(p.bugs.length).concat(p.bugs));bug.a(items);d=bug.d;ex=bug.x}
+ else if(type=='algo'){bug=Math.random()<.85?pick(p.bugs):pick(algo.slice(p.bugs.length).concat(p.bugs));const bf=nodesOf(items).map(n=>n.k+n.t);bug.a(items);d=bug.d;ex=bug.x;const af=nodesOf(items),df=af.map((n,i)=>n.k+n.t!==bf[i]?i:-1).filter(i=>i>=0);if(af.length==bf.length&&df.length==1&&Math.random()<.4)wh=af[df[0]]}
  const L=nodesOf(items);
+ if(wh){const lb=n=>`Adım ${n.id+1} (“${n.t}”)`,o=shuf([wh,...shuf(L.filter(n=>n!==wh&&n.k!='term')).slice(0,3)]).map(lb);
+  return{items,over,fl,opts:o,ans:o.indexOf(lb(wh)),sel:null,txt:`<span class="hint">Amaç: ${p.goal}</span><br>Bu şemada bir adım hatalı. Hatalı adımı bul.`,exp:ex+` (Hatalı adım: ${wh.id+1}.)`}}
  if(type=='shape'){e=pick(L.filter(n=>n.k!='term'));const w=pick(Object.keys(K).filter(k=>k!=e.k));over={[e.id]:w};d=sd(e);ex=`Adım ${e.id+1} (“${esc(e.t)}”) için ${K[e.k][1]} kullanılmalıydı. ${K[e.k][2]}`}
  const G=[/yer değiştirmiş|işaretinin yönü|yanlış değerle karşılaştırılıyor/,/okunmadan/];
  const wrong=shuf([...new Set(algo.map(b=>b.d))].filter(x=>x!=d&&!G.some(g=>g.test(x)&&g.test(d))));
@@ -431,7 +433,20 @@ function pickP(){let i;do i=R(P.length);while(rp.includes(i));rp.push(i);if(rp.l
 function genFill(){const p=pickP()(),L=nodesOf(p.items),h=pick(L.filter(n=>n.k!='term'));
  const opts=shuf([h.t,...DS[h.t]]);
  return{type:'fill',items:p.items,blank:h.id,k:h.k,opts,ans:opts.indexOf(h.t),sel:null,txt:`<span class="hint">Amaç: ${p.goal}</span><br>Şekil verildi, içindeki yazı boş. “?” işaretli adıma hangisi yazılmalı?`,exp:`Bu adıma <code>${esc(h.t)}</code> yazılmalı.`}}
-function genQ2(){return turn++%3==2?genShape():genFill()}
+function genTok(){const p=pickP()(),L=nodesOf(p.items),C=[];
+ L.forEach(n=>{if(n.k=='term')return;const pre=n.k=='io'?n.t.slice(0,5):'',b=n.t.slice(pre.length);
+  if(n.k=='io'&&(!/^[a-zA-Z0-9_ ,*+]+$/.test(b)||/\b[A-Z][a-z]+/.test(b)))return;
+  for(const m of b.matchAll(/[A-Za-z_]\w*|\d+(\.\d+)?/g))C.push([n,pre,b,m.index,m[0]])});
+ const[n,pre,b,i,tk]=pick(C),full=n.t;n.t=pre+b.slice(0,i)+'___'+b.slice(i+tk.length);
+ return{type:'tok',items:p.items,node:n,full,mask:n.t,cells:[tk],val:[''],sel:null,txt:`<span class="hint">Amaç: ${p.goal}</span><br>Kesikli kutudaki adımın boş kalan kısmını (değişken ya da sayı) yazarak tamamla.`}}
+function genBoth(){const p=pickP()(),L=nodesOf(p.items),h=pick(L.filter(n=>n.k!='term')),ks=Object.keys(K).filter(k=>k!=h.k&&k!='term'),ts=DS[h.t],lb=(k,t)=>`${K[k][1]} · ${t}`;
+ const o=shuf([lb(h.k,h.t),lb(pick(ks),h.t),lb(h.k,ts[0]),lb(pick(ks),ts[1])]);
+ return{type:'both',items:p.items,blank:h.id,k:null,opts:o,ans:o.indexOf(lb(h.k,h.t)),sel:null,txt:`<span class="hint">Amaç: ${p.goal}</span><br>“?” işaretli adımın hem şekli hem içindeki yazı gizlendi. Hangisi doğru?`,exp:`Bu adım ${K[h.k][1]} ile çizilir ve içine <code>${esc(h.t)}</code> yazılır.`}}
+const T2=['fill','tok','shape','both','fill','tok'];
+function genQ2(){return{fill:genFill,tok:genTok,shape:genShape,both:genBoth}[T2[turn++%T2.length]]()}
+function tokView(q,a){q.node.t=a?q.full:q.mask;const ok=cellOk(q.val[0],q.cells[0]);
+ return`<div class="two"><div class="cbox">${chart(q.items)}</div><div class="opts"><input class="cell ${a?(ok?'ok':'bad'):''}" data-v="0" value="${esc(q.val[0]).replace(/"/g,'&quot;')}" style="max-width:200px;width:100%" placeholder="Eksik parça" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Eksik parça" ${a?'disabled':''}>
+ ${a?`<div class="exp ${ok?'g':'r'}"><b>${ok?'Doğru!':'Yanlış.'}</b> Eksik parça <code>${esc(q.cells[0])}</code>; adım: <code>${esc(q.full)}</code></div>`:'<button class="nb chk" data-a="c" style="width:100%">Kontrol et</button>'}</div></div>`}
 
 /* ---- Soru 4: trace table ---- */
 const TR=[
@@ -453,16 +468,20 @@ function genQ4(){const t=pick(TR)(),cells=[],blank=(a,show)=>{cells.push(String(
  if(!body.some(r=>r.some(c=>c.c!=null)))body[0][1]={c:blank(t.rows[0][1])};
  const res={c:blank(t.result)};
  return{...t,body,res,cells,val:cells.map(()=>''),sel:null,txt:`<span class="hint">${t.name}</span><br>Şemayı adım adım çalıştır, tablodaki boş kutuları doldur.`}}
-const cellOk=(v,a)=>{const x=norm(v);return a=='E'?x=='e'||x=='evet':a=='H'?x=='h'||x=='hayir':x!==''&&Number(x)===Number(a)};
+const cellOk=(v,a)=>{const x=norm(v);return a=='E'?x=='e'||x=='evet':a=='H'?x=='h'||x=='hayir':x!==''&&(/^-?\d+(\.\d+)?$/.test(a)?Number(x)===Number(a):x.replace(/\s/g,'')===norm(a).replace(/\s/g,''))};
 
 /* ---- Soru 3: döngü görevleri ---- */
+const nw=n=>n==100?'yüz':n%10?['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'][n%10]:['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'][n/10],
+ bk=w=>/[aıou]/.test(w.replace(/[^aıoueiöü]/g,'').slice(-1)),
+ dat=n=>{const w=nw(n);return n+'’'+(/[aıoueiöü]$/.test(w)?'y':'')+(bk(w)?'a':'e')},
+ abl=n=>{const w=nw(n);return n+'’'+(/[çfhkpsşt]$/.test(w)?'t':'d')+(bk(w)?'an':'en')};
 const TASKS=[
-()=>{const n=5+R(16);return{txt:`1’den ${n}’e kadar olan sayıların toplamını hesaplayıp yazdır.`,pre:['t = 0','i = 1'],cond:`i <= ${n}`,body:['t = t + i'],inc:'i = i + 1',after:['Yaz: t'],bi:[0,'t = 1'],bc:`i < ${n}`}},
-()=>{const n=4+R(12);return{txt:`${n}’den 1’e kadar olan sayıları ters sırayla yazdır.`,pre:[`i = ${n}`],cond:'i >= 1',body:['Yaz: i'],inc:'i = i - 1',after:[],bi:[0,'i = 0'],bc:'i > 1'}},
+()=>{const n=5+R(16);return{txt:`1’den ${dat(n)} kadar olan sayıların toplamını hesaplayıp yazdır.`,pre:['t = 0','i = 1'],cond:`i <= ${n}`,body:['t = t + i'],inc:'i = i + 1',after:['Yaz: t'],bi:[0,'t = 1'],bc:`i < ${n}`}},
+()=>{const n=4+R(12);return{txt:`${abl(n)} 1’e kadar olan sayıları ters sırayla yazdır.`,pre:[`i = ${n}`],cond:'i >= 1',body:['Yaz: i'],inc:'i = i - 1',after:[],bi:[0,'i = 0'],bc:'i > 1'}},
 ()=>{const n=3+R(8);return{txt:`${n} sayısının faktöriyelini hesaplayıp yazdır.`,pre:['f = 1','i = 1'],cond:`i <= ${n}`,body:['f = f * i'],inc:'i = i + 1',after:['Yaz: f'],bi:[0,'f = 0'],bc:`i < ${n}`}},
-()=>{const n=6+2*R(10);return{txt:`1’den ${n}’e kadar olan çift sayıları yazdır.`,pre:['i = 2'],cond:`i <= ${n}`,body:['Yaz: i'],inc:'i = i + 2',after:[],bi:[0,'i = 1'],bc:`i < ${n}`}},
-()=>{const n=7+2*R(8);return{txt:`1’den ${n}’e kadar olan tek sayıların toplamını bulup yazdır.`,pre:['t = 0','i = 1'],cond:`i <= ${n}`,body:['t = t + i'],inc:'i = i + 2',after:['Yaz: t'],bi:[0,'t = 1'],bc:`i < ${n}`}},
-()=>{const n=3+R(8),k=pick([3,4,5,7]);return{txt:`${k} sayısının 1’den ${n}’e kadar olan katlarını (${k}×1, ${k}×2, …) yazdır.`,pre:['i = 1'],cond:`i <= ${n}`,body:[`Yaz: ${k} * i`],inc:'i = i + 1',after:[],bi:[0,'i = 0'],bc:`i < ${n}`}}
+()=>{const n=6+2*R(10);return{txt:`1’den ${dat(n)} kadar olan çift sayıları yazdır.`,pre:['i = 2'],cond:`i <= ${n}`,body:['Yaz: i'],inc:'i = i + 2',after:[],bi:[0,'i = 1'],bc:`i < ${n}`}},
+()=>{const n=7+2*R(8);return{txt:`1’den ${dat(n)} kadar olan tek sayıların toplamını bulup yazdır.`,pre:['t = 0','i = 1'],cond:`i <= ${n}`,body:['t = t + i'],inc:'i = i + 2',after:['Yaz: t'],bi:[0,'t = 1'],bc:`i < ${n}`}},
+()=>{const n=3+R(8),k=pick([3,4,5,7]);return{txt:`${k} sayısının 1’den ${dat(n)} kadar olan katlarını (${k}×1, ${k}×2, …) yazdır.`,pre:['i = 1'],cond:`i <= ${n}`,body:[`Yaz: ${k} * i`],inc:'i = i + 1',after:[],bi:[0,'i = 0'],bc:`i < ${n}`}}
 ];
 const MUT=[['noinc','Sayaç (i) hiç güncellenmiyor; koşul hep doğru kalır, sonsuz döngü olur.'],['swap','Evet/Hayır yönleri ters: koşul doğruyken döngüden çıkılıyor, gövde hiç çalışmıyor.'],['init','Başlangıç değeri yanlış atanmış; sonuç baştan hatalı olur.'],['cond','Koşul yanlış (eşitlik unutulmuş); son tekrar yapılmıyor.'],['incfirst','Sayaç güncellemesi gövdeden önce yapılmış; değerler kayıyor.']];
 function loopItems(sp,m={}){const pre=[...sp.pre];if(m.init)pre[sp.bi[0]]=sp.bi[1];
@@ -474,11 +493,11 @@ function genQ3(){const sp=pick(TASKS)(),ms=shuf(MUT).slice(0,3);
  return{txt:`Görev: ${sp.txt} Hangi akış şeması bu görevi doğru yapar?`,opts,ans:opts.findIndex(o=>o.ok),sel:null}}
 
 /* ---- arayüz ---- */
-const M={q1:{t:'Şemada hatayı bul',d:'Şemada küçük bir hata gizli: yanlış şekil, eksik BAŞLA/BİTİR, yanlış ok, hatalı sayaç…',gen:genQ1},q2:{t:'Boşluk doldur',d:'Bazen şeklin içine yazılacak ifadeyi, bazen gizlenen şekli seçersin.',gen:genQ2},q3:{t:'Doğru döngü şemasını seç',d:'Basit bir görev verilir; dört şemadan hangisi doğru?',gen:genQ3},q4:{t:'Trace table',d:'Değişkenlerin değerlerini tur tur takip et.',gen:genQ4}};
+const M={q1:{t:'Şemada hatayı bul',d:'Hatanın türünü ya da hatalı adımı bul: yanlış şekil, eksik BAŞLA/BİTİR, yanlış ok, hatalı sayaç…',gen:genQ1},q2:{t:'Boşluk doldur',d:'İfadeyi seç, eksik parçayı yaz, gizlenen şekli ya da hem şekli hem ifadeyi bul.',gen:genQ2},q3:{t:'Doğru döngü şemasını seç',d:'Basit bir görev verilir; dört şemadan hangisi doğru?',gen:genQ3},q4:{t:'Trace table',d:'Değişkenlerin değerlerini tur tur takip et.',gen:genQ4}};
 Object.values(M).forEach(m=>Object.assign(m,{h:[],i:-1,ok:0,n:0,st:0}));
 const cl=(q,i)=>q.sel==null?'':i==q.ans?'ok':i==q.sel?'bad':'dim';
-function fillView(q,a){return`<div class="two"><div class="cbox">${chart(q.items,a?{}:{blank:q.blank})}</div><div class="opts">
- <div style="display:flex;gap:10px;align-items:center">${icon(q.k)}<b>${K[q.k][0]}</b></div>
+function fillView(q,a){return`<div class="two"><div class="cbox">${chart(q.items,a?{}:{blank:q.blank,hide:q.type=='both'?q.blank:null})}</div><div class="opts">
+ ${q.k?`<div style="display:flex;gap:10px;align-items:center">${icon(q.k)}<b>${K[q.k][0]}</b></div>`:''}
  ${q.opts.map((o,i)=>`<button class="opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}><span class="lt">${'ABCD'[i]}</span><code>${esc(o)}</code></button>`).join('')}${a?exp(q):''}</div></div>`}
 function traceView(q,a){const inp=i=>`<input class="cell ${a?(cellOk(q.val[i],q.cells[i])?'ok':'bad'):''}" data-v="${i}" value="${esc(q.val[i]).replace(/"/g,'&quot;')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Boş kutu ${i+1}" ${a?'disabled':''}>${a&&!cellOk(q.val[i],q.cells[i])?`<span class="fix">Doğrusu: ${q.cells[i]}</span>`:''}`;
  const td=c=>`<td>${c.c!=null?inp(c.c):c.s}</td>`;
@@ -490,7 +509,8 @@ function traceView(q,a){const inp=i=>`<input class="cell ${a?(cellOk(q.val[i],q.
  ${a?`<div class="exp ${q.sel==1?'g':'r'}"><b>${q.sel==1?'Hepsi doğru!':'Hatalı kutular var.'}</b> ${q.cells.filter((c,i)=>cellOk(q.val[i],c)).length} / ${q.cells.length} kutu doğru.</div>`:'<button class="nb chk" data-a="c" style="margin-top:12px;width:100%">Kontrol et</button>'}</div></div>`}
 function view(k){const m=M[k],q=m.h[m.i],a=q.sel!=null;let b;
  if(k=='q4')b=traceView(q,a);
- else if(q.type=='fill')b=fillView(q,a);
+ else if(q.type=='fill'||q.type=='both')b=fillView(q,a);
+ else if(q.type=='tok')b=tokView(q,a);
  else if(k=='q3')b=`<div class="grid4">${q.opts.map((o,i)=>`<button class="card-opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}><span class="lt">${'ABCD'[i]}</span>${o.svg}${a?`<p class="why">${o.why}</p>`:''}</button>`).join('')}</div>`;
  else{const c=k=='q1'?chart(q.items,{over:q.over,nums:true,...q.fl}):chart(q.items,{hide:q.hide});
   const op=q.opts.map((o,i)=>`<button class="opt ${cl(q,i)}" data-i="${i}" ${a?'disabled':''}>${k=='q1'?`<span class="lt">${'ABCD'[i]}</span>${esc(o)}`:`${icon(o)}<span><b>${K[o][1][0].toUpperCase()+K[o][1].slice(1)}</b></span>`}</button>`).join('');
